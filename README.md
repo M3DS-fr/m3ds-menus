@@ -28,6 +28,10 @@ Planificateur de repas de la semaine selon un budget courses, pensé pour la fam
 
 - 📖 **Recettes** : recherche (nom ou ingrédient), filtres Midi / Dîner, durée (⚡ moins de 15 min, 🕒 15-30, 🍲 plus de 30) et ingrédient, tri A→Z, prix, protéines ou durée ; étapes de chaque recette (aussi dans la fiche repas, « 📖 Voir la recette »), durée et étapes modifiables.
 
+- 🌗 **Mode sombre** : Auto (suit le téléphone), Clair ou Sombre dans les Réglages ; le menu imprimé reste en clair.
+- 📴 **Hors ligne** : l'appli s'ouvre sans réseau avec les derniers prix connus ; en ligne, elle charge toujours d'abord la dernière version et `prix.json`.
+- 💬 Messages en **bandeaux** en bas de l'écran au lieu des fenêtres d'alerte (les confirmations de suppression restent).
+
 ## À savoir
 - Les prix Leclerc viennent du drive de Saint-Grégoire ; les prix Lidl sont des estimations à corriger avec vos tickets (ou à envoyer en photo à Claude).
 - Les données (semaine, prix, recettes) restent **sur chaque téléphone**. Export / import JSON dans les Réglages.

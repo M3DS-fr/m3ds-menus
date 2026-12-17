@@ -81,7 +81,7 @@ footer a{color:var(--vert)}
   <button data-t="reglages"><span>⚙️</span>Réglages</button>
 </nav>
 <script>
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 const CLE = 'm3dsMenus';
 const JOURS = [['lun','Lundi'],['mar','Mardi'],['mer','Mercredi'],['jeu','Jeudi'],['ven','Vendredi'],['sam','Samedi'],['dim','Dimanche']];
 const REPAS = [['midi','Midi'],['diner','Dîner']];
@@ -222,7 +222,7 @@ function defauts(){
   JOURS.forEach(([j])=>{slots[j+'-diner']=true; slots[j+'-midi']=(j==='sam'||j==='dim'); dess[j+'-diner']=true; dess[j+'-midi']=true;});
   return {
     v:VERSION,
-    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0},
+    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats'},
     ing,
     rec:recDefaut().concat(desDefaut()),
     semaine:{}, coche:{}, recSupp:[], ingSupp:[]
@@ -460,7 +460,7 @@ function vCourses(){
 function vRecettes(){
   let h='';
   if(edition){
-    const r = edition==='new' ? {nom:'',type:'both',ings:{}} : recId(edition);
+    const r = edition==='new' ? {nom:'',type:S.reg.vueRec==='desserts'?'dessert':'both',ings:{}} : recId(edition);
     const opts = Object.values(S.ing).sort((a,b)=>a.nom.localeCompare(b.nom));
     const ligneIng = (id,q) => `<div class="ingrow"><select class="ri">${opts.map(i=>`<option value="${i.id}" ${i.id===id?'selected':''}>${esc(i.nom)} (${UNITES[i.u]})</option>`).join('')}</select><input type="number" class="rq" step="0.01" min="0" value="${q}" style="width:80px"><button class="btn dang pt" data-suppl>✕</button></div>`;
     h += `<div class="carte"><h2>${edition==='new'?'Nouvelle recette':'Modifier la recette'}</h2>
@@ -472,9 +472,11 @@ function vRecettes(){
      <div class="ligne"><button class="btn sec pt" id="addl">+ Ingrédient</button></div>
      <div class="ligne" style="margin-top:10px"><button class="btn" id="rsave">Enregistrer</button><button class="btn sec" id="rcancel">Annuler</button></div></div>`;
   }
-  h += `<div class="carte"><div class="ligne esp"><h2>📖 Recettes (${S.rec.length})</h2><button class="btn pt" id="rnew">+ Recette</button></div>
+  const vd = S.reg.vueRec==='desserts', nbD = S.rec.filter(r=>r.type==='dessert').length;
+  h += `<div class="seg"><button data-vrec="plats" class="${vd?'':'on'}">🍽️ Plats (${S.rec.length-nbD})</button><button data-vrec="desserts" class="${vd?'on':''}">🍮 Desserts (${nbD})</button></div>`;
+  h += `<div class="carte"><div class="ligne esp"><h2>${vd?'🍮 Desserts':'🍽️ Plats'}</h2><button class="btn pt" id="rnew">+ ${vd?'Dessert':'Recette'}</button></div>
    <div class="petit">Coûts pour ${S.reg.pers} personnes. Les recettes grisées sont exclues par vos réglages.</div>`;
-  S.rec.slice().sort((a,b)=>((a.type==='dessert')-(b.type==='dessert'))||a.nom.localeCompare(b.nom)).forEach(r=>{
+  S.rec.filter(r=>(r.type==='dessert')===vd).sort((a,b)=>a.nom.localeCompare(b.nom)).forEach(r=>{
     const ok=autorisee(r);
     h += `<div class="rec" style="${ok?'':'opacity:.45'}"><div class="ligne esp"><b>${esc(r.nom)}</b><span>${eur(coutRec(r))}</span></div>
      <div class="petit">${TYPES[r.type]||r.type} · 💪 ${gP(protPers(r))} de protéines par pers.</div>
@@ -486,11 +488,11 @@ function vRecettes(){
 function vPrix(){
   const liste = Object.values(S.ing).filter(i=>!filtrePrix||i.nom.toLowerCase().includes(filtrePrix.toLowerCase())).sort((a,b)=>a.ray.localeCompare(b.ray)||a.nom.localeCompare(b.nom));
   const vieux = d => d && (Date.now()-new Date(d).getTime())>90*864e5;
-  let h = `<div class="alerte">Les prix de départ sont des <b>estimations</b>. Corrige-les avec tes tickets Lidl Plus et tes factures Leclerc Drive. Un champ vide = article introuvable dans ce magasin.<br>💪 Prot. = grammes de protéines par kg, par L ou par pièce (valeurs Ciqual arrondies).</div>
+  let h = `<div class="alerte">Les prix de départ sont des <b>estimations</b>. Corrige-les avec tes tickets Lidl Plus et tes factures Leclerc Drive. Un champ vide = article introuvable dans ce magasin.<br>⚠️ coché = étiquette à vérifier en magasin (gluten / porc selon la marque).<br>💪 Prot. = grammes de protéines par kg, par L ou par pièce (valeurs Ciqual arrondies).</div>
    <div class="carte"><input id="fprix" placeholder="🔍 Rechercher un ingrédient" value="${esc(filtrePrix)}" style="width:100%"></div>
    <div class="carte"><table><tr><th>Ingrédient</th><th>Lidl</th><th>Leclerc</th><th>💪 Prot.</th><th></th></tr>`;
   liste.forEach(i=>{
-    h += `<tr><td>${esc(i.nom)} <span class="petit">/${UNITES[i.u]}</span>${i.verif?' ⚠️':''}<div class="petit" style="${vieux(i.date)?'color:var(--orange)':''}">màj ${i.date||'?'}</div></td>
+    h += `<tr><td>${esc(i.nom)} <span class="petit">/${UNITES[i.u]}</span><div class="petit" style="${vieux(i.date)?'color:var(--orange)':''}">màj ${i.date||'?'} <label class="petit" title="Vérifier l'étiquette" style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><input type="checkbox" data-verif="${i.id}" ${i.verif?'checked':''} style="margin:0">⚠️</label></div></td>
      <td><input type="number" step="0.01" min="0" data-px="${i.id}|lidl" value="${i.lidl??''}"></td>
      <td><input type="number" step="0.01" min="0" data-px="${i.id}|leclerc" value="${i.leclerc??''}"></td>
      <td><input type="number" step="0.1" min="0" data-pr="${i.id}" value="${i.prot??''}"></td>
@@ -541,6 +543,7 @@ function lier(){
   on('[data-coche]','change',e=>{ S.coche[e.target.dataset.coche]=e.target.checked; sauver(); e.target.closest('.art').classList.toggle('fait',e.target.checked); });
   if($('decoche')) $('decoche').onclick = ()=>{ S.coche={}; sauver(); rendre(); };
   // recettes
+  on('[data-vrec]','click',e=>{ S.reg.vueRec=e.currentTarget.dataset.vrec; edition=null; sauver(); rendre(); });
   if($('rnew')) $('rnew').onclick = ()=>{ edition='new'; rendre(); scrollTo(0,0); };
   on('[data-redit]','click',e=>{ edition=e.currentTarget.dataset.redit; rendre(); scrollTo(0,0); });
   on('[data-rdel]','click',e=>{ const r=recId(e.currentTarget.dataset.rdel); if(r && confirm('Supprimer « '+r.nom+' » ?')){ S.rec=S.rec.filter(x=>x!==r); S.recSupp.push(r.id); nettoyerSemaine(); sauver(); rendre(); } });
@@ -557,6 +560,7 @@ function lier(){
   };
   // prix
   if($('fprix')) $('fprix').oninput = e=>{ filtrePrix=e.target.value; const pos=e.target.selectionStart; rendre(); const f=$('fprix'); f.focus(); f.setSelectionRange(pos,pos); };
+  on('[data-verif]','change',e=>{ S.ing[e.target.dataset.verif].verif=e.target.checked; sauver(); });
   on('[data-pr]','change',e=>{ S.ing[e.target.dataset.pr].prot=num(e.target.value); sauver(); });
   on('[data-px]','change',e=>{ const [id,m]=e.target.dataset.px.split('|'); S.ing[id][m]=num(e.target.value); S.ing[id].date=today(); sauver(); });
   on('[data-idel]','click',e=>{ const id=e.currentTarget.dataset.idel, i=S.ing[id];

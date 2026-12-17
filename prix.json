@@ -1,0 +1,363 @@
+{
+ "date": "2026-12-17",
+ "source": "Leclerc Drive Saint-Grégoire",
+ "note": "Mis à jour par Claude. null = introuvable, champ absent = inchangé. Champs : lidl, lidlBio, leclerc, leclercBio (prix par kg, L ou pièce), condLidl, condLeclerc (taille du paquet).",
+ "ing": {
+  "pdt": {
+   "leclerc": 0.93,
+   "leclercBio": 2.19,
+   "condLeclerc": 1.5
+  },
+  "carotte": {
+   "leclerc": 1.15,
+   "leclercBio": 1.99,
+   "condLeclerc": 2
+  },
+  "oignon": {
+   "leclerc": 1.13,
+   "leclercBio": 2.79,
+   "condLeclerc": 1.5
+  },
+  "ail": {
+   "leclerc": 0.39,
+   "leclercBio": 0.8,
+   "condLeclerc": 5
+  },
+  "courgette": {
+   "leclerc": 2.39,
+   "leclercBio": 3.99,
+   "condLeclerc": 1
+  },
+  "tomate": {
+   "leclerc": 1.99,
+   "leclercBio": 4.98,
+   "condLeclerc": 1
+  },
+  "poivron": {
+   "leclerc": 0.5,
+   "leclercBio": 1,
+   "condLeclerc": 2
+  },
+  "champi": {
+   "leclerc": 4.75,
+   "leclercBio": 12.95,
+   "condLeclerc": 0.2
+  },
+  "poireau": {
+   "leclerc": 2.49,
+   "leclercBio": 4.65,
+   "condLeclerc": 1
+  },
+  "brocoli": {
+   "leclerc": 2.48,
+   "leclercBio": 4.98,
+   "condLeclerc": 0.4
+  },
+  "salade": {
+   "leclerc": 0.89,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "citron": {
+   "leclerc": 0.24,
+   "leclercBio": 0.5,
+   "condLeclerc": 5
+  },
+  "avocat": {
+   "leclerc": 0.66,
+   "leclercBio": 1.5,
+   "condLeclerc": 3
+  },
+  "patdouce": {
+   "leclerc": 2.4,
+   "leclercBio": 3.47,
+   "condLeclerc": 1
+  },
+  "concombre": {
+   "leclerc": 1.29,
+   "leclercBio": 1.79,
+   "condLeclerc": 1
+  },
+  "potiron": {
+   "leclerc": 1.99,
+   "leclercBio": 2.49,
+   "condLeclerc": 1
+  },
+  "poulet_cuisse": {
+   "leclerc": 3.48,
+   "leclercBio": null,
+   "condLeclerc": 1.4
+  },
+  "poulet_filet": {
+   "leclerc": 9.49,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "dinde": {
+   "leclerc": 10.4,
+   "leclercBio": null,
+   "condLeclerc": 0.72
+  },
+  "boeuf_hache": {
+   "leclerc": 16.24,
+   "leclercBio": 24.83,
+   "condLeclerc": 0.5
+  },
+  "saucisse_vol": {
+   "leclerc": 3.91,
+   "leclercBio": null
+  },
+  "merguez": {
+   "leclerc": 14.52,
+   "leclercBio": 21.78
+  },
+  "jambon_dinde": {
+   "leclerc": 1.68,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "saumon": {
+   "leclerc": 20.41,
+   "leclercBio": 43.45,
+   "condLeclerc": 0.44
+  },
+  "thon": {
+   "leclerc": 1.3,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "oeufs": {
+   "leclerc": 0.18,
+   "leclercBio": 0.34,
+   "condLeclerc": 10
+  },
+  "creme": {
+   "leclerc": 2.48,
+   "leclercBio": 5.58,
+   "condLeclerc": 0.5
+  },
+  "lait": {
+   "leclerc": 0.99,
+   "leclercBio": 1.08,
+   "condLeclerc": 6
+  },
+  "beurre": {
+   "leclerc": 9.16,
+   "leclercBio": 11.96,
+   "condLeclerc": 0.25
+  },
+  "emmental": {
+   "leclerc": 7.04,
+   "leclercBio": 11.28,
+   "condLeclerc": 0.5
+  },
+  "mozza": {
+   "leclerc": 0.71,
+   "leclercBio": 1.19,
+   "condLeclerc": 1
+  },
+  "parmesan": {
+   "leclerc": 19.83,
+   "leclercBio": 33.2
+  },
+  "reblochon": {
+   "leclerc": 3.67,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "riz": {
+   "leclerc": 1.09,
+   "leclercBio": 3.9,
+   "condLeclerc": 1
+  },
+  "quinoa": {
+   "leclerc": 5.43,
+   "leclercBio": 6.9,
+   "condLeclerc": 0.4
+  },
+  "polenta": {
+   "leclerc": 2.46,
+   "leclercBio": null,
+   "condLeclerc": 0.5
+  },
+  "lentilles": {
+   "leclerc": 1.54,
+   "leclercBio": 4.6,
+   "condLeclerc": 0.5
+  },
+  "farine_sarr": {
+   "leclerc": 2.68,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "maizena": {
+   "leclerc": 3.08,
+   "leclercBio": null
+  },
+  "huile": {
+   "leclerc": 6.41,
+   "leclercBio": 9.69
+  },
+  "laitcoco": {
+   "leclerc": 3.1,
+   "leclercBio": 5.93,
+   "condLeclerc": 0.2
+  },
+  "bouillon": {
+   "leclerc": 0.53,
+   "leclercBio": 1.31,
+   "condLeclerc": 1
+  },
+  "curry": {
+   "leclerc": 0.57,
+   "leclercBio": 1.25,
+   "condLeclerc": 1
+  },
+  "paprika": {
+   "leclerc": 0.59,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "pesto": {
+   "leclerc": 1.29,
+   "leclercBio": 1.8,
+   "condLeclerc": 1
+  },
+  "pchiches": {
+   "leclerc": 0.56,
+   "leclercBio": 1.05,
+   "condLeclerc": 1
+  },
+  "hrouges": {
+   "leclerc": 0.53,
+   "leclercBio": 3.12,
+   "condLeclerc": 1
+  },
+  "tomconc": {
+   "leclerc": 0.99,
+   "leclercBio": 2,
+   "condLeclerc": 1
+  },
+  "passata": {
+   "leclerc": 1.82,
+   "leclercBio": null
+  },
+  "mais": {
+   "leclerc": 0.57,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "pates_sg": {
+   "leclerc": 3.98,
+   "leclercBio": null,
+   "condLeclerc": 0.4
+  },
+  "tortillas_sg": {
+   "leclerc": 1.69,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "hverts": {
+   "leclerc": 1.23,
+   "leclercBio": 6.08,
+   "condLeclerc": 1
+  },
+  "epinards": {
+   "leclerc": 1.29,
+   "leclercBio": 3.15,
+   "condLeclerc": 1
+  },
+  "ppois": {
+   "leclerc": 2.27,
+   "leclercBio": 3.98,
+   "condLeclerc": 0.56
+  },
+  "colin": {
+   "leclerc": 7.95,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "crevettes": {
+   "leclerc": 18.45,
+   "leclercBio": null
+  },
+  "frites": {
+   "leclerc": 1.82,
+   "leclercBio": 3.58,
+   "condLeclerc": 0.6
+  },
+  "pommes": {
+   "leclerc": 1.5,
+   "leclercBio": 2.66,
+   "condLeclerc": 2
+  },
+  "bananes": {
+   "leclerc": 1.11,
+   "leclercBio": 2.22,
+   "condLeclerc": 0.72
+  },
+  "poires": {
+   "leclerc": 1.99,
+   "leclercBio": 4.56,
+   "condLeclerc": 1
+  },
+  "oranges": {
+   "leclerc": 1.33,
+   "leclercBio": 3.1,
+   "condLeclerc": 1.5
+  },
+  "kiwi": {
+   "leclerc": 0.36,
+   "leclercBio": 0.58
+  },
+  "yaourt": {
+   "leclerc": 0.14,
+   "leclercBio": 0.2,
+   "condLeclerc": 16
+  },
+  "fromblanc": {
+   "leclerc": 1.67,
+   "leclercBio": 3.52,
+   "condLeclerc": 1
+  },
+  "chocolat": {
+   "leclerc": 1.43,
+   "leclercBio": 2.93,
+   "condLeclerc": 1
+  },
+  "sucre": {
+   "leclerc": 0.75,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "sucrevan": {
+   "leclerc": 0.79,
+   "leclercBio": 2.02,
+   "condLeclerc": 1
+  },
+  "miel": {
+   "leclerc": 1.94,
+   "leclercBio": 2.99,
+   "condLeclerc": 1
+  },
+  "amande": {
+   "leclerc": 12.48,
+   "leclercBio": 26.5
+  },
+  "cannelle": {
+   "leclerc": 1,
+   "leclercBio": null,
+   "condLeclerc": 1
+  },
+  "agar": {
+   "leclerc": 2.46,
+   "leclercBio": 1.99,
+   "condLeclerc": 1
+  },
+  "fruitsrouges": {
+   "leclerc": 7.68,
+   "leclercBio": null,
+   "condLeclerc": 0.65
+  }
+ }
+}

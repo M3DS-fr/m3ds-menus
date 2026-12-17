@@ -19,8 +19,11 @@ Planificateur de repas de la semaine selon un budget courses, pensé pour la fam
 - 📅 **Bandeau de jours** lun.–dim. avec les dates de la semaine ; un repas vide ou désactivé s'affiche en pointillés « ➕ Ajouter ».
 - 🍽️ **Fiche repas** (toucher un repas) : 🔒 garder (le plat ne bouge plus quand on régénère ou ajuste le budget), 🔄 changer, 💪 plus de protéines, 🗑️ vider, historique et choix d'un autre plat avec recherche. Les plats servis récemment (14 jours, réglable) sont évités.
 
+- 🔄 **Prix à jour automatiquement** : à l'ouverture, l'appli lit `prix.json` (relevés faits par Claude) et met les prix à jour sur chaque téléphone. Un prix modifié à la main devient ✏️ perso et n'est plus écrasé (« ↩︎ relevé » pour revenir au relevé).
+- Cartes de repas : 🔄 et 💪 directement sur la carte, › pour ouvrir la fiche ; un plat gardé a un cadre vert.
+
 ## À savoir
-- Les prix de départ sont des **estimations** : à corriger avec vos tickets.
+- Les prix Leclerc viennent du drive de Saint-Grégoire ; les prix Lidl sont des estimations à corriger avec vos tickets (ou à envoyer en photo à Claude).
 - Les données (semaine, prix, recettes) restent **sur chaque téléphone**. Export / import JSON dans les Réglages.
 
 ## Installer sur le téléphone

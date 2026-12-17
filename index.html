@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2e7d4f">
 <title>M3DS Menus</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="M3DS Menus">
 <style>
 :root{--vert:#2e7d4f;--vert2:#e6f2ea;--rouge:#c0392b;--orange:#e67e22;--gris:#6b7280;--fond:#f5f6f4;--carte:#fff;--bord:#e2e5e0}
 *{box-sizing:border-box}
@@ -48,12 +54,18 @@ input[type=number]{width:90px}
 .seg button.on{background:var(--vert);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:.85rem}
 td,th{padding:6px 4px;border-bottom:1px solid #f0f1ee;text-align:left;vertical-align:middle}
-td input[type=number]{width:72px}
+td input[type=number]{width:62px}
 .grille{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 12px;align-items:center}
 .rec{border-bottom:1px solid #f0f1ee;padding:8px 0}
 .rec .ings{font-size:.78rem;color:var(--gris)}
 .ingrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
 .ingrow select{flex:1;min-width:0}
+
+.pp{display:inline-block;font-size:.72rem;border-radius:6px;padding:1px 6px;margin-top:3px;font-weight:600}
+.pp.ok{background:var(--vert2);color:var(--vert)}
+.pp.bas{background:#fff4e5;color:#8a4b08}
+.pp.haut{background:#fdecea;color:var(--rouge)}
+.pp.gr{background:#f0f1ee;color:var(--gris)}
 footer{text-align:center;font-size:.75rem;color:var(--gris);margin:18px 0 6px}
 footer a{color:var(--vert)}
 </style>
@@ -69,7 +81,7 @@ footer a{color:var(--vert)}
   <button data-t="reglages"><span>⚙️</span>Réglages</button>
 </nav>
 <script>
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const CLE = 'm3dsMenus';
 const JOURS = [['lun','Lundi'],['mar','Mardi'],['mer','Mercredi'],['jeu','Jeudi'],['ven','Vendredi'],['sam','Samedi'],['dim','Dimanche']];
 const REPAS = [['midi','Midi'],['diner','Dîner']];
@@ -112,8 +124,17 @@ const ING0 = [
  ['sucrevan','Sucre vanillé (boîte de sachets)','ep','pc',0.9,1,0],['miel','Miel (pot)','ep','pc',3.5,4,0],
  ['amande','Poudre d\'amande','ep','kg',12,14,0],['cannelle','Cannelle','ep','pc',1.2,1.4,0],['agar','Agar-agar (boîte)','ep','pc',null,2.5,0],
  ['flocons_sg','Flocons d\'avoine sans gluten (certifiés)','sg','kg',null,4.5,1],
- ['fruitsrouges','Fruits rouges','su','kg',5.5,6,0]
+ ['fruitsrouges','Fruits rouges','su','kg',5.5,6,0],
+ ['skyr','Skyr nature','cr','kg',3.3,3.6,0]
 ];
+/* Protéines (g) par unité de l'ingrédient (kg, L ou pièce) — valeurs Ciqual arrondies, modifiables dans l'onglet Prix */
+const PROT0 = {pdt:20,carotte:6,oignon:12,ail:2.4,courgette:12,tomate:8,poivron:1.3,champi:30,poireau:15,brocoli:28,salade:4,citron:.6,
+ avocat:2.4,patdouce:16,concombre:2.8,potiron:10,poulet_cuisse:150,poulet_filet:230,dinde:230,boeuf_hache:210,boeuf_bourg:200,
+ saucisse_vol:140,merguez:150,jambon_dinde:29,saumon:200,oeufs:6.5,creme:24,lait:33,beurre:7,emmental:280,mozza:22,parmesan:330,
+ reblochon:90,riz:70,quinoa:140,polenta:75,lentilles:240,farine_sarr:110,maizena:3,huile:0,laitcoco:20,bouillon:0,curry:0,paprika:0,
+ pesto:9,tamari:25,thon:25,pchiches:17,hrouges:19,tomconc:5,passata:15,mais:6,pates_sg:75,tortillas_sg:12,pain_burger_sg:19,
+ pate_pizza_sg:20,hverts:18,epinards:28,ppois:55,colin:170,crevettes:200,frites:25,pommes:3,bananes:11,poires:4,oranges:9,kiwi:.8,
+ yaourt:5.3,fromblanc:75,chocolat:16,sucre:0,sucrevan:0,miel:0,amande:210,cannelle:0,agar:0,flocons_sg:130,fruitsrouges:8,skyr:100};
 const REC0 = [
  ['Poulet rôti et pommes de terre','both',{poulet_cuisse:1.2,pdt:1,oignon:.2,ail:1,huile:.03}],
  ['Chili con carne et riz','both',{boeuf_hache:.5,hrouges:2,tomconc:2,oignon:.2,poivron:1,riz:.3,paprika:.1}],
@@ -154,7 +175,16 @@ const REC0 = [
  ['Pâtes sans gluten thon et tomate','diner',{pates_sg:.5,thon:2,passata:.3,oignon:.1}],
  ['Tartiflette à la dinde','midi',{pdt:1.2,reblochon:1,jambon_dinde:2,oignon:.15,creme:.1,salade:.5}],
  ['Chakchouka (œufs, poivrons, tomates) et riz','diner',{oeufs:8,poivron:3,tomconc:2,oignon:.2,riz:.3}],
- ['Poêlée de légumes et œufs au plat','diner',{courgette:.5,pdt:.8,poivron:1,oeufs:8,oignon:.1}]
+ ['Poêlée de légumes et œufs au plat','diner',{courgette:.5,pdt:.8,poivron:1,oeufs:8,oignon:.1}],
+ /* v1.0.2 : plats protéinés, sans gluten ni porc */
+ ['Poulet tandoori au skyr et riz','both',{poulet_filet:.4,skyr:.2,curry:.1,paprika:.05,citron:1,riz:.3,concombre:1}],
+ ['Bowl quinoa, poulet et pois chiches','both',{quinoa:.25,poulet_filet:.3,pchiches:1,concombre:1,tomate:.3,citron:1,huile:.03}],
+ ['Salade de lentilles, œufs et thon','both',{lentilles:.25,oeufs:4,thon:1,oignon:.1,tomate:.3,huile:.03}],
+ ['Boulettes de dinde à la tomate et quinoa','both',{dinde:.35,oeufs:1,tomconc:2,oignon:.15,quinoa:.25}],
+ ['Chili de dinde aux haricots rouges','both',{dinde:.3,hrouges:1,tomconc:2,oignon:.2,poivron:1,riz:.3,paprika:.1}],
+ ['Saumon et lentilles corail','diner',{saumon:.4,lentilles:.2,carotte:.3,oignon:.1,citron:1}],
+ ['Gratin de colin et brocoli','diner',{colin:.5,brocoli:.5,creme:.15,emmental:.08,pdt:.6}],
+ ['Omelette au thon et épinards','diner',{oeufs:8,thon:1,epinards:.4,emmental:.06,salade:.5}]
 ];
 
 const DES0 = [
@@ -174,10 +204,17 @@ const DES0 = [
  ['Clafoutis sans farine aux fruits rouges',{oeufs:3,lait:.25,sucre:.06,maizena:.04,fruitsrouges:.3}],
  ['Poires au chocolat',{poires:.6,chocolat:.25,creme:.05}],
  ['Cookies avoine-banane',{flocons_sg:.15,bananes:.3,chocolat:.25}],
- ['Pommes, avoine et cannelle (chaud)',{pommes:.5,flocons_sg:.08,miel:.1,cannelle:.05,beurre:.02}]
+ ['Pommes, avoine et cannelle (chaud)',{pommes:.5,flocons_sg:.08,miel:.1,cannelle:.05,beurre:.02}],
+ /* v1.0.2 : desserts protéinés */
+ ['Skyr aux fruits rouges et miel',{skyr:.4,fruitsrouges:.2,miel:.1}],
+ ['Mousse de fromage blanc au chocolat',{fromblanc:.4,chocolat:.5,sucre:.02}],
+ ['Pancakes avoine, banane et fromage blanc',{flocons_sg:.12,oeufs:2,fromblanc:.1,bananes:.3,lait:.1}],
+ ['Flan au fromage blanc',{fromblanc:.4,oeufs:2,sucre:.06,maizena:.03,sucrevan:.2}],
+ ['Riz au lait protéiné (lait et skyr)',{riz:.1,lait:.7,skyr:.15,sucre:.06,sucrevan:.2}]
 ];
+const recDefaut = () => REC0.map(([nom,type,ings],i)=>({id:'r'+(i+1),nom,type,ings}));
 const desDefaut = () => DES0.map(([nom,ings],i)=>({id:'d'+(i+1),nom,type:'dessert',ings}));
-function ingDefaut(){ const ing={}, d=today(); ING0.forEach(([id,nom,ray,u,l,e,c])=>{ing[id]={id,nom,ray,u,lidl:l,leclerc:e,verif:!!c,gluten:false,porc:false,date:d};}); return ing; }
+function ingDefaut(){ const ing={}, d=today(); ING0.forEach(([id,nom,ray,u,l,e,c])=>{ing[id]={id,nom,ray,u,lidl:l,leclerc:e,verif:!!c,gluten:false,porc:false,prot:PROT0[id]??null,date:d};}); return ing; }
 
 function defauts(){
   const ing = ingDefaut();
@@ -185,9 +222,9 @@ function defauts(){
   JOURS.forEach(([j])=>{slots[j+'-diner']=true; slots[j+'-midi']=(j==='sam'||j==='dim'); dess[j+'-diner']=true; dess[j+'-midi']=true;});
   return {
     v:VERSION,
-    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess},
+    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0},
     ing,
-    rec:REC0.map(([nom,type,ings],i)=>({id:'r'+(i+1),nom,type,ings})).concat(desDefaut()),
+    rec:recDefaut().concat(desDefaut()),
     semaine:{}, coche:{}, recSupp:[], ingSupp:[]
   };
 }
@@ -207,8 +244,9 @@ function completer(o){
   /* migration : ajoute les nouveaux ingrédients et desserts sans toucher aux données existantes */
   const ing0 = ingDefaut();
   for(const id in ing0){ if(!o.ing[id] && !o.ingSupp.includes(id)) o.ing[id]=ing0[id]; }
+  for(const id in o.ing){ if(o.ing[id].prot===undefined) o.ing[id].prot = ing0[id] ? ing0[id].prot : null; }
   const ids = new Set(o.rec.map(r=>r.id));
-  desDefaut().forEach(r=>{ if(!ids.has(r.id) && !o.recSupp.includes(r.id)) o.rec.push(r); });
+  recDefaut().concat(desDefaut()).forEach(r=>{ if(!ids.has(r.id) && !o.recSupp.includes(r.id)) o.rec.push(r); });
   return o;
 }
 function sauver(){ S.v = VERSION; try{ localStorage.setItem(CLE, JSON.stringify(S)); }catch(e){} }
@@ -267,7 +305,7 @@ function nettoyerSemaine(){
     const r = hasard(libres.length?libres:el); S.semaine[k]=r.id; utilises.add(r.id);
   }
 }
-function generer(){ S.semaine={}; S.coche={}; nettoyerSemaine(); ajusterBudget(); sauver(); rendre(); }
+function generer(){ S.semaine={}; S.coche={}; nettoyerSemaine(); ajusterBudget(); if(S.reg.protPlus) ameliorerProt(limiteProt()); sauver(); rendre(); }
 function ajusterBudget(){
   const b = S.reg.budget;
   for(let n=0;n<80;n++){
@@ -299,6 +337,59 @@ function minimumPossible(){
   return slotsActifs().reduce((t,k)=>{ const el=eligibles(repasDe(k)); return t+(el.length?Math.min(...el.map(coutRec)):0); },0);
 }
 
+/* ---------- Protéines ---------- */
+function protPers(r){ if(!r) return 0; let t=0; for(const id in r.ings){ const i=S.ing[id]; if(i && i.prot!=null) t+=i.prot*r.ings[id]; } return t/4; }
+const baseDe = k => k.endsWith('-d') ? k.slice(0,-2) : k;
+function protSlot(b){ let p=protPers(recId(S.semaine[b])); if(S.reg.dess[b]) p+=protPers(recId(S.semaine[b+'-d'])); return p; }
+const limiteProt = () => S.reg.budget*(1+(S.reg.depass||0)/100);
+function classeProt(p){ return p>S.reg.plafProt+0.01 ? 'haut' : (p<S.reg.objProt-0.01 ? 'bas' : 'ok'); }
+const gP = p => Math.round(p)+' g';
+/* meilleure recette plus protéinée pour la case k, sous le plafond et sous la limite de budget */
+function meilleurProt(k,limite){
+  const b=baseDe(k), cur=S.semaine[k], rc=recId(cur), cc=rc?coutRec(rc):0, pc=protSlot(b), tot=totalSemaine();
+  const autres=new Set(Object.entries(S.semaine).filter(([x])=>x!==k).map(([,v])=>v));
+  const essai = libres => { let best=null;
+    eligibles(repasDe(k)).forEach(r=>{
+      if(r.id===cur || (libres && autres.has(r.id))) return;
+      S.semaine[k]=r.id; const p=protSlot(b); S.semaine[k]=cur;
+      const g=p-pc; if(g<=0.5 || p>S.reg.plafProt+0.01) return;
+      const c=coutRec(r); if(tot-cc+c>limite+0.001) return;
+      const ex=c-cc, sc = ex<=0 ? 1e6+g-ex : g/ex;
+      if(!best || sc>best.sc) best={r,g,sc};
+    }); return best; };
+  return essai(true) || essai(false);
+}
+/* recette qui ramène la case k sous le plafond (de préférence au-dessus de l'objectif, la moins chère) */
+function meilleurBaisse(k,limite){
+  const b=baseDe(k), cur=S.semaine[k], rc=recId(cur), cc=rc?coutRec(rc):0, tot=totalSemaine();
+  const autres=new Set(Object.entries(S.semaine).filter(([x])=>x!==k).map(([,v])=>v));
+  let best=null;
+  eligibles(repasDe(k)).forEach(r=>{
+    if(r.id===cur || autres.has(r.id)) return;
+    S.semaine[k]=r.id; const p=protSlot(b); S.semaine[k]=cur;
+    if(p>S.reg.plafProt+0.01) return;
+    const c=coutRec(r); if(tot-cc+c>limite+0.001) return;
+    const sc=(p>=S.reg.objProt-0.01?1e6:p*100)-(c-cc);
+    if(!best || sc>best.sc) best={r,sc};
+  }); return best;
+}
+function ameliorerProt(limite){
+  for(let n=0;n<60;n++){
+    let best=null, bk=null;
+    const pleins=slotsActifs().filter(k=>S.semaine[k]);
+    for(const k of pleins){ if(protSlot(baseDe(k))>=S.reg.objProt) continue;
+      const c=meilleurProt(k,limite); if(c && (!best || c.sc>best.sc)){ best=c; bk=k; } }
+    if(!best) for(const k of pleins){ if(protSlot(baseDe(k))<=S.reg.plafProt+0.01) continue;
+      const c=meilleurBaisse(k,limite); if(c && (!best || c.sc>best.sc)){ best=c; bk=k; } }
+    if(!best) return; S.semaine[bk]=best.r.id;
+  }
+}
+function plusProt(k){
+  const c=meilleurProt(k,limiteProt());
+  if(!c){ alert("Pas de recette plus protéinée qui tienne dans le budget"+(S.reg.depass?' (+'+S.reg.depass+' %)':'')+" et sous le plafond de "+S.reg.plafProt+" g."); return; }
+  S.semaine[k]=c.r.id; sauver(); rendre();
+}
+
 /* ---------- Liste de courses ---------- */
 function listeCourses(){
   const tot={}, k=echelle();
@@ -323,13 +414,18 @@ function vSemaine(){
    <div><div class="petit">Budget</div><input type="number" id="budget" min="0" step="1" value="${b}"> €</div></div>
    <div class="barre ${trop?'trop':''}"><div style="width:${Math.min(100,b?tot/b*100:0)}%"></div></div>
    <div class="petit">${nb} repas + ${nd} desserts · ${S.reg.pers} pers. · ${nb?eur(tot/nb/S.reg.pers):'-'} par personne et par repas · ${({moins:'magasin le moins cher par article',lidl:'tout chez Lidl',leclerc:'tout chez Leclerc'})[S.reg.mag]}</div>
+   <div class="petit" style="margin-top:4px">💪 Protéines : objectif ${S.reg.objProt} g, plafond ${S.reg.plafProt} g par personne et par repas (dessert compris)${S.reg.protPlus?' · <b style="color:var(--vert)">mode Protéines+</b>'+(S.reg.depass?' (+'+S.reg.depass+' % de budget)':''):''}${(()=>{ const m=slotsActifs().filter(k=>!k.endsWith('-d')&&S.semaine[k]); const bas=m.filter(k=>classeProt(protSlot(k))==='bas').length, haut=m.filter(k=>classeProt(protSlot(k))==='haut').length; return (bas?' · '+bas+' sous l\'objectif':'')+(haut?' · '+haut+' au-dessus du plafond':''); })()}</div>
    <div class="ligne" style="margin-top:10px"><button class="btn" id="gen">🎲 Nouvelle semaine</button><button class="btn sec" id="fit">💶 Ajuster au budget</button></div></div>`;
-  if(trop) h += `<div class="alerte">⚠️ Le total dépasse le budget de ${eur(tot-b)}. Appuie sur « Ajuster au budget ». Minimum possible avec vos recettes : ${eur(minimumPossible())}.</div>`;
+  const margeOk = trop && S.reg.protPlus && S.reg.depass>0 && tot<=limiteProt()+0.001;
+  if(margeOk) h += `<div class="alerte">💪 Dépassement de ${eur(tot-b)} autorisé par le mode Protéines+ (+${S.reg.depass} % maximum).</div>`;
+  else if(trop) h += `<div class="alerte">⚠️ Le total dépasse le budget de ${eur(tot-b)}. Appuie sur « Ajuster au budget ». Minimum possible avec vos recettes : ${eur(minimumPossible())}.</div>`;
   JOURS.forEach(([j,nomJ])=>{
     const ks=REPAS.filter(([m])=>S.reg.slots[j+'-'+m]); if(!ks.length) return;
-    h += `<div class="jour">${nomJ}</div>`;
-    const ligne = (k,tag,st) => { const r=recId(S.semaine[k]);
-      return `<div class="repas" style="${st}"><span class="tag">${tag}</span><span class="nom">${r?esc(r.nom):'<i class="petit">Aucune recette disponible</i>'}</span><span class="prix">${r?eur(coutRec(r)):''}</span><button class="btn sec pt" data-chg="${k}" title="Changer">🔄</button></div>`; };
+    const pj=ks.reduce((t,[m])=>t+protSlot(j+'-'+m),0);
+    h += `<div class="jour">${nomJ} <span class="petit" style="font-weight:400">· 💪 ${gP(pj)} par pers.</span></div>`;
+    const ligne = (k,tag,st) => { const r=recId(S.semaine[k]), d=k.endsWith('-d');
+      const pr = !r ? '' : d ? `<br><span class="pp gr">+${gP(protPers(r))} prot.</span>` : (()=>{ const p=protSlot(k); return `<br><span class="pp ${classeProt(p)}" title="Protéines par personne, dessert compris">💪 ${gP(p)}/pers.</span>`; })();
+      return `<div class="repas" style="${st}"><span class="tag">${tag}</span><span class="nom">${r?esc(r.nom)+pr:'<i class="petit">Aucune recette disponible</i>'}</span><span class="prix">${r?eur(coutRec(r)):''}</span><button class="btn sec pt" data-plus="${k}" title="+ protéines">💪</button><button class="btn sec pt" data-chg="${k}" title="Changer">🔄</button></div>`; };
     ks.forEach(([m,nomM])=>{ const k=j+'-'+m;
       h += ligne(k,nomM,'');
       if(S.reg.dess[k]) h += ligne(k+'-d','🍮 Dessert','margin-left:18px;background:#fbfaf6'); });
@@ -381,7 +477,7 @@ function vRecettes(){
   S.rec.slice().sort((a,b)=>((a.type==='dessert')-(b.type==='dessert'))||a.nom.localeCompare(b.nom)).forEach(r=>{
     const ok=autorisee(r);
     h += `<div class="rec" style="${ok?'':'opacity:.45'}"><div class="ligne esp"><b>${esc(r.nom)}</b><span>${eur(coutRec(r))}</span></div>
-     <div class="petit">${TYPES[r.type]||r.type}</div>
+     <div class="petit">${TYPES[r.type]||r.type} · 💪 ${gP(protPers(r))} de protéines par pers.</div>
      <div class="ings">${Object.keys(r.ings).map(id=>S.ing[id]?esc(S.ing[id].nom)+' '+qte(r.ings[id]*echelle(),S.ing[id].u):'(ingrédient supprimé)').join(' · ')}</div>
      <div class="ligne" style="margin-top:5px"><button class="btn sec pt" data-redit="${r.id}">✏️ Modifier</button><button class="btn dang pt" data-rdel="${r.id}">🗑️</button></div></div>`;
   });
@@ -390,13 +486,14 @@ function vRecettes(){
 function vPrix(){
   const liste = Object.values(S.ing).filter(i=>!filtrePrix||i.nom.toLowerCase().includes(filtrePrix.toLowerCase())).sort((a,b)=>a.ray.localeCompare(b.ray)||a.nom.localeCompare(b.nom));
   const vieux = d => d && (Date.now()-new Date(d).getTime())>90*864e5;
-  let h = `<div class="alerte">Les prix de départ sont des <b>estimations</b>. Corrige-les avec tes tickets Lidl Plus et tes factures Leclerc Drive. Un champ vide = article introuvable dans ce magasin.</div>
+  let h = `<div class="alerte">Les prix de départ sont des <b>estimations</b>. Corrige-les avec tes tickets Lidl Plus et tes factures Leclerc Drive. Un champ vide = article introuvable dans ce magasin.<br>💪 Prot. = grammes de protéines par kg, par L ou par pièce (valeurs Ciqual arrondies).</div>
    <div class="carte"><input id="fprix" placeholder="🔍 Rechercher un ingrédient" value="${esc(filtrePrix)}" style="width:100%"></div>
-   <div class="carte"><table><tr><th>Ingrédient</th><th>Lidl</th><th>Leclerc</th><th></th></tr>`;
+   <div class="carte"><table><tr><th>Ingrédient</th><th>Lidl</th><th>Leclerc</th><th>💪 Prot.</th><th></th></tr>`;
   liste.forEach(i=>{
     h += `<tr><td>${esc(i.nom)} <span class="petit">/${UNITES[i.u]}</span>${i.verif?' ⚠️':''}<div class="petit" style="${vieux(i.date)?'color:var(--orange)':''}">màj ${i.date||'?'}</div></td>
      <td><input type="number" step="0.01" min="0" data-px="${i.id}|lidl" value="${i.lidl??''}"></td>
      <td><input type="number" step="0.01" min="0" data-px="${i.id}|leclerc" value="${i.leclerc??''}"></td>
+     <td><input type="number" step="0.1" min="0" data-pr="${i.id}" value="${i.prot??''}"></td>
      <td><button class="btn dang pt" data-idel="${i.id}">🗑️</button></td></tr>`;
   });
   h += `</table></div>
@@ -404,7 +501,7 @@ function vPrix(){
     <div class="ligne" style="margin-bottom:6px"><input id="nnom" placeholder="Nom" style="flex:1">
      <select id="nray">${Object.entries(RAYONS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
      <select id="nu">${Object.entries(UNITES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
-    <div class="ligne" style="margin-bottom:6px">Lidl <input type="number" id="nl" step="0.01"> Leclerc <input type="number" id="ne" step="0.01"></div>
+    <div class="ligne" style="margin-bottom:6px">Lidl <input type="number" id="nl" step="0.01"> Leclerc <input type="number" id="ne" step="0.01"> 💪 Prot. (g) <input type="number" id="nprot" step="0.1" min="0"></div>
     <div class="ligne" style="margin-bottom:8px"><label><input type="checkbox" id="ng"> contient du gluten</label><label><input type="checkbox" id="np"> contient du porc</label><label><input type="checkbox" id="nv"> vérifier l'étiquette</label></div>
     <button class="btn" id="nadd">Ajouter</button></div>`;
   return h;
@@ -416,6 +513,12 @@ function vReglages(){
     <span>Magasin</span><span><select id="smag"><option value="moins" ${S.reg.mag==='moins'?'selected':''}>Le moins cher par article</option><option value="lidl" ${S.reg.mag==='lidl'?'selected':''}>Tout chez Lidl</option><option value="leclerc" ${S.reg.mag==='leclerc'?'selected':''}>Tout chez Leclerc</option></select></span>
     <span>Exclure le gluten</span><span><input type="checkbox" id="sg" ${S.reg.exclGluten?'checked':''}></span>
     <span>Exclure le porc</span><span><input type="checkbox" id="sp" ${S.reg.exclPorc?'checked':''}></span></div></div>
+   <div class="carte"><h2>💪 Protéines</h2><div class="grille" style="grid-template-columns:1fr auto">
+    <span>Objectif (g par pers. et par repas)</span><span><input type="number" id="sobj" min="0" max="100" step="1" value="${S.reg.objProt}"></span>
+    <span>Plafond (g par pers. et par repas)</span><span><input type="number" id="splaf" min="0" max="150" step="1" value="${S.reg.plafProt}"></span>
+    <span>Mode Protéines+</span><span><input type="checkbox" id="sprot" ${S.reg.protPlus?'checked':''}></span>
+    <span>Dépassement de budget autorisé (%)</span><span><input type="number" id="sdep" min="0" max="20" step="1" value="${S.reg.depass}"></span></div>
+    <div class="petit" style="margin-top:8px">Dessert compris. Valeurs indicatives, moyennes par personne : les enfants, avec des portions plus petites, en reçoivent moins. Protéines+ s'applique à « Nouvelle semaine » : il remonte les repas sous l'objectif et ramène sous le plafond ceux qui le dépassent ; le budget reste prioritaire. Le bouton 💪 ne dépasse jamais le plafond.</div></div>
    <div class="carte"><h2>🍽️ Repas à prévoir</h2><div class="petit" style="margin-bottom:8px">🍮 = dessert pour ce repas.</div><div class="grille" style="grid-template-columns:auto 1fr 1fr 1fr 1fr"><span></span><b>Midi</b><b>🍮</b><b>Dîner</b><b>🍮</b>`;
   JOURS.forEach(([j,n])=>{ h += `<span>${n}</span>`+REPAS.map(([m])=>`<input type="checkbox" data-slot="${j}-${m}" ${S.reg.slots[j+'-'+m]?'checked':''}><input type="checkbox" data-dess="${j}-${m}" ${S.reg.dess[j+'-'+m]?'checked':''}>`).join(''); });
   h += `</div></div>
@@ -431,8 +534,9 @@ function majReg(f){ f(); nettoyerSemaine(); sauver(); rendre(); }
 function lier(){
   if($('budget')) $('budget').onchange = e=>{ S.reg.budget=num(e.target.value)||0; sauver(); rendre(); };
   if($('gen')) $('gen').onclick = generer;
-  if($('fit')) $('fit').onclick = ()=>{ if(!ajusterBudget()) alert("Impossible de rentrer dans le budget avec les recettes actuelles.\nMinimum possible : "+eur(minimumPossible())); sauver(); rendre(); };
+  if($('fit')) $('fit').onclick = ()=>{ if(!ajusterBudget()) alert("Impossible de rentrer dans le budget avec les recettes actuelles.\nMinimum possible : "+eur(minimumPossible())); else if(S.reg.protPlus) ameliorerProt(S.reg.budget); sauver(); rendre(); };
   on('[data-chg]','click',e=>changer(e.currentTarget.dataset.chg));
+  on('[data-plus]','click',e=>plusProt(e.currentTarget.dataset.plus));
   on('[data-mag]','click',e=>majReg(()=>S.reg.mag=e.currentTarget.dataset.mag));
   on('[data-coche]','change',e=>{ S.coche[e.target.dataset.coche]=e.target.checked; sauver(); e.target.closest('.art').classList.toggle('fait',e.target.checked); });
   if($('decoche')) $('decoche').onclick = ()=>{ S.coche={}; sauver(); rendre(); };
@@ -453,6 +557,7 @@ function lier(){
   };
   // prix
   if($('fprix')) $('fprix').oninput = e=>{ filtrePrix=e.target.value; const pos=e.target.selectionStart; rendre(); const f=$('fprix'); f.focus(); f.setSelectionRange(pos,pos); };
+  on('[data-pr]','change',e=>{ S.ing[e.target.dataset.pr].prot=num(e.target.value); sauver(); });
   on('[data-px]','change',e=>{ const [id,m]=e.target.dataset.px.split('|'); S.ing[id][m]=num(e.target.value); S.ing[id].date=today(); sauver(); });
   on('[data-idel]','click',e=>{ const id=e.currentTarget.dataset.idel, i=S.ing[id];
     const util=S.rec.filter(r=>r.ings[id]).map(r=>r.nom);
@@ -461,7 +566,7 @@ function lier(){
   if($('nadd')) $('nadd').onclick = ()=>{
     const nom=$('nnom').value.trim(); if(!nom){ alert("Donne un nom à l'ingrédient."); return; }
     const id='i'+Date.now();
-    S.ing[id]={id,nom,ray:$('nray').value,u:$('nu').value,lidl:num($('nl').value),leclerc:num($('ne').value),verif:$('nv').checked,gluten:$('ng').checked,porc:$('np').checked,date:today()};
+    S.ing[id]={id,nom,ray:$('nray').value,u:$('nu').value,lidl:num($('nl').value),leclerc:num($('ne').value),verif:$('nv').checked,gluten:$('ng').checked,porc:$('np').checked,prot:num($('nprot').value),date:today()};
     sauver(); rendre();
   };
   // réglages
@@ -470,6 +575,10 @@ function lier(){
   if($('smag')) $('smag').onchange = e=>{ S.reg.mag=e.target.value; sauver(); };
   if($('sg')) $('sg').onchange = e=>majReg(()=>S.reg.exclGluten=e.target.checked);
   if($('sp')) $('sp').onchange = e=>majReg(()=>S.reg.exclPorc=e.target.checked);
+  if($('sobj')) $('sobj').onchange = e=>{ S.reg.objProt=Math.max(0,num(e.target.value)??25); sauver(); };
+  if($('splaf')) $('splaf').onchange = e=>{ S.reg.plafProt=Math.max(0,num(e.target.value)??35); sauver(); };
+  if($('sprot')) $('sprot').onchange = e=>{ S.reg.protPlus=e.target.checked; sauver(); };
+  if($('sdep')) $('sdep').onchange = e=>{ S.reg.depass=Math.min(20,Math.max(0,num(e.target.value)||0)); e.target.value=S.reg.depass; sauver(); };
   on('[data-slot]','change',e=>{ S.reg.slots[e.target.dataset.slot]=e.target.checked; nettoyerSemaine(); sauver(); });
   on('[data-dess]','change',e=>{ S.reg.dess[e.target.dataset.dess]=e.target.checked; nettoyerSemaine(); sauver(); });
   if($('exp')) $('exp').onclick = ()=>{

@@ -26,6 +26,8 @@ Planificateur de repas de la semaine selon un budget courses, pensé pour la fam
 - ➕ **Articles perso** dans les courses (lessive, papier toilette…), avec l'option 🔁 « chaque semaine » ; comptés à part du budget repas.
 - 📤 **Partager la liste** (SMS, WhatsApp, mail…) sans les articles déjà cochés.
 
+- 📖 **Recettes** : recherche (nom ou ingrédient), filtres Midi / Dîner, durée (⚡ moins de 15 min, 🕒 15-30, 🍲 plus de 30) et ingrédient, tri A→Z, prix, protéines ou durée ; étapes de chaque recette (aussi dans la fiche repas, « 📖 Voir la recette »), durée et étapes modifiables.
+
 ## À savoir
 - Les prix Leclerc viennent du drive de Saint-Grégoire ; les prix Lidl sont des estimations à corriger avec vos tickets (ou à envoyer en photo à Claude).
 - Les données (semaine, prix, recettes) restent **sur chaque téléphone**. Export / import JSON dans les Réglages.

@@ -73,6 +73,48 @@ td input[type=number]{width:62px}
 .tri button.on{background:var(--vert2);border-color:var(--vert);opacity:1}
 details.plac{margin-top:4px}
 details.plac summary{cursor:pointer;font-weight:600;color:var(--vert);padding:4px 0}
+/* v1.0.7 : bandeau de jours, cartes de repas, fiche repas */
+.bandeau{position:sticky;top:47px;z-index:4;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:8px 6px 10px;margin-bottom:10px}
+.bandeau .mois{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+.bandeau .js{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.bandeau button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:inherit;font:inherit}
+.bandeau .jj{font-size:.72rem;color:var(--gris)}
+.bandeau .rond{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:600}
+.bandeau .auj .rond{box-shadow:inset 0 0 0 2px var(--vert)}
+.bandeau .sel .rond{background:var(--vert);color:#fff}
+.bandeau .pt{width:6px;height:6px;border-radius:50%;background:var(--bord)}
+.bandeau .pt.plein{background:var(--vert)}
+.jbloc{scroll-margin-top:150px}
+.rc{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.rc .lab{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;color:var(--gris);margin-bottom:3px;text-transform:uppercase}
+.rc .rn{font-size:1rem;font-weight:600}
+.rc .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.pill{font-size:.75rem;background:var(--vert2);color:var(--vert);border-radius:6px;padding:2px 7px;font-weight:600}
+.badge{font-size:.7rem;background:var(--vert2);color:var(--vert);border-radius:6px;padding:2px 7px;font-weight:600;text-transform:none}
+.rc .dz{border-top:1px solid var(--bord);margin-top:9px;padding-top:8px;display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.ajout{width:100%;border:2px dashed var(--vert);border-radius:10px;background:#fafdfb;color:var(--vert);padding:11px;font-size:.92rem;font-weight:600;cursor:pointer}
+.ajout.off{border-width:1.5px;border-color:#b9c9bf;background:transparent;color:var(--gris);padding:8px;font-size:.82rem;font-weight:500;margin-bottom:8px}
+.dz .ajout{padding:6px;font-size:.82rem;border-width:1.5px}
+#voile{position:fixed;inset:0;background:rgba(31,41,55,.45);z-index:20}
+#fiche{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;z-index:21;padding:8px 16px calc(16px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+#fiche .poignee{width:42px;height:5px;border-radius:3px;background:#d5d9d3;align-self:center}
+#fiche .tete{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--gris);font-weight:700}
+#fiche .x{border:0;background:none;font-size:1.5rem;color:var(--gris);width:44px;height:36px;cursor:pointer}
+#fiche h2{margin:0;font-size:1.25rem;line-height:1.2}
+#fiche .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#fiche .acts button{border:0;border-radius:10px;padding:10px 2px;background:var(--vert2);color:var(--vert);font-size:.85rem;font-weight:600;cursor:pointer}
+#fiche .acts button.on{background:var(--vert);color:#fff}
+#fiche .acts button.dang{background:#fdecea;color:var(--rouge)}
+#fiche .hist{background:#f5f6f4;border-radius:10px;padding:9px 11px;font-size:.85rem;line-height:1.45}
+#fiche .liste{border:1px solid var(--bord);border-radius:10px}
+#fiche .alt{width:100%;border:0;border-bottom:1px solid var(--bord);background:#fff;padding:9px 11px;text-align:left;display:flex;justify-content:space-between;gap:8px;cursor:pointer;font:inherit;color:inherit}
+#fiche .alt:last-child{border-bottom:0}
+#fiche .alt.rec{background:#fafafa}
+#fiche .alt .an{display:block;font-size:.9rem;font-weight:600}
+#fiche .alt.rec .an{color:var(--gris)}
+#fiche .alt .as{font-size:.75rem;color:var(--vert)}
+#fiche .alt.rec .as{color:#a35208}
+#fiche .alt .ap{font-size:.75rem;color:var(--gris);text-align:right;white-space:nowrap}
 #impr{display:none}
 @media print{
  @page{size:A4;margin:12mm}
@@ -113,7 +155,7 @@ footer a{color:var(--vert)}
   <button data-t="reglages"><span>⚙️</span>Réglages</button>
 </nav>
 <script>
-const VERSION = '1.0.6';
+const VERSION = '1.0.7';
 const CLE = 'm3dsMenus';
 const JOURS = [['lun','Lundi'],['mar','Mardi'],['mer','Mercredi'],['jeu','Jeudi'],['ven','Vendredi'],['sam','Samedi'],['dim','Dimanche']];
 const REPAS = [['midi','Midi'],['diner','Dîner']];
@@ -274,11 +316,12 @@ function defauts(){
   JOURS.forEach(([j])=>{slots[j+'-diner']=true; slots[j+'-midi']=(j==='sam'||j==='dim'); dess[j+'-diner']=true; dess[j+'-midi']=true;});
   return {
     v:VERSION,
-    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats',impCourses:true,bio:false,vueCourses:'achat',placSem:false},
+    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats',impCourses:true,bio:false,vueCourses:'achat',placSem:false,recentJ:14},
     releve:RELEVE_DATE,
     ing, placard:placardDefaut(),
     rec:recDefaut().concat(desDefaut()),
-    semaine:{}, coche:{}, recSupp:[], ingSupp:[]
+    semaine:{}, coche:{}, recSupp:[], ingSupp:[],
+    garde:{}, vide:{}, hist:[], dateSemaine:isoJ(lundiAVenir())   /* v1.0.7 */
   };
 }
 
@@ -302,6 +345,9 @@ function completer(o){
     /* v1.0.6 : tailles de paquets (ajoutées seulement si absentes) */
     if(o.ing[id].condLidl===undefined) o.ing[id].condLidl=null; if(o.ing[id].condLeclerc===undefined) o.ing[id].condLeclerc=COND0[id]??null; }
   if(!o.placard || typeof o.placard!=='object') o.placard = placardDefaut();
+  /* v1.0.7 : plats gardés, repas vidés, historique, date de la semaine prévue (ajoutés seulement si absents) */
+  if(!o.garde || typeof o.garde!=='object') o.garde={}; if(!o.vide || typeof o.vide!=='object') o.vide={};
+  if(!Array.isArray(o.hist)) o.hist=[]; if(!o.dateSemaine) o.dateSemaine=d.dateSemaine;
   /* v1.0.5 : prix Leclerc relevés, sans écraser les prix modifiés à la main */
   if(o.releve!==RELEVE_DATE){ appliquerReleve(o.ing,false); o.releve=RELEVE_DATE; }
   const ids = new Set(o.rec.map(r=>r.id));
@@ -312,6 +358,11 @@ function sauver(){ S.v = VERSION; try{ localStorage.setItem(CLE, JSON.stringify(
 
 /* ---------- Outils ---------- */
 function today(){ return new Date().toISOString().slice(0,10); }
+/* v1.0.7 : dates locales AAAA-MM-JJ */
+const isoJ = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dateJ = s => { const [y,m,j]=s.split('-').map(Number); return new Date(y,m-1,j,12); };
+const ecartJ = (a,b) => Math.round((dateJ(b)-dateJ(a))/864e5);   /* jours de a à b */
+const dateSlot = k => { const d=dateJ(S.dateSemaine); d.setDate(d.getDate()+JOURS.findIndex(([j])=>j===k.split('-')[0])); return d; };
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const eur = n => (Math.round(n*100)/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 function num(v){ if(v===''||v===null||v===undefined) return null; const n = parseFloat(String(v).replace(',','.')); return isNaN(n)?null:n; }
@@ -356,7 +407,8 @@ const eligibles = m => S.rec.filter(r=>pourRepas(r,m) && autorisee(r));
 const recId = id => S.rec.find(r=>r.id===id);
 const repasDe = k => k.endsWith('-d') ? 'dessert' : k.split('-')[1];
 function slotsActifs(){ const l=[]; JOURS.forEach(([j])=>REPAS.forEach(([m])=>{ const k=j+'-'+m; if(S.reg.slots[k]){ l.push(k); if(S.reg.dess[k]) l.push(k+'-d'); } })); return l; }
-const nbRepas = () => slotsActifs().filter(k=>!k.endsWith('-d')).length;
+const nbRepas = () => slotsActifs().filter(k=>!k.endsWith('-d') && S.semaine[k]).length;
+const estVide = k => !!(S.vide[k] || S.vide[baseDe(k)]);   /* v1.0.7 */
 const TYPES = {both:'Midi et dîner',diner:'Dîner',midi:'Midi',dessert:'Dessert rapide'};
 /* v1.0.6 : total = ce que l'on paie vraiment (paquets entiers, hors placard) ; totalConso = valeur consommée au prorata */
 function totalSemaine(){ return calcAchats().achat.reduce((t,x)=>t+x.p,0); }
@@ -366,27 +418,41 @@ function totalAvec(k,id){ const c=S.semaine[k]; S.semaine[k]=id; const t=totalSe
 /* ---------- Génération de la semaine ---------- */
 function nettoyerSemaine(){
   const act = new Set(slotsActifs());
-  for(const k in S.semaine){ const r=recId(S.semaine[k]); if(!act.has(k) || !r || !autorisee(r) || !pourRepas(r,repasDe(k))) delete S.semaine[k]; }
-  const utilises = new Set(Object.values(S.semaine));
+  for(const k in S.semaine){ const r=recId(S.semaine[k]); if(!act.has(k) || !r || !autorisee(r) || !pourRepas(r,repasDe(k)) || estVide(k)) delete S.semaine[k]; }
+  for(const k in S.garde) if(!S.semaine[k]) delete S.garde[k];
+  const utilises = new Set(Object.values(S.semaine)), rec = recents();
   for(const k of melanger([...act])){
-    if(S.semaine[k]) continue;
+    if(S.semaine[k] || estVide(k)) continue;
     const el = eligibles(repasDe(k)); if(!el.length) continue;
-    const libres = el.filter(r=>!utilises.has(r.id));
-    const r = hasard(libres.length?libres:el); S.semaine[k]=r.id; utilises.add(r.id);
+    const r = hasard(prefere(el, r=>!utilises.has(r.id) && !rec.has(r.id), r=>!utilises.has(r.id))); S.semaine[k]=r.id; utilises.add(r.id);
   }
 }
-function generer(){ S.semaine={}; S.coche={}; nettoyerSemaine(); ajusterBudget(); if(S.reg.protPlus) ameliorerProt(limiteProt()); sauver(); rendre(); }
+/* v1.0.7 : premier groupe non vide parmi les filtres, sinon tout */
+function prefere(l,...fs){ for(const f of fs){ const x=l.filter(f); if(x.length) return x; } return l; }
+/* plats servis il y a moins de recentJ jours (avant la semaine prévue) */
+function recents(){ const n=S.reg.recentJ||0, s=new Set(); if(!n) return s;
+  S.hist.forEach(h=>{ const e=ecartJ(h.d,S.dateSemaine); if(e>0 && e<=n) s.add(h.id); }); return s; }
+/* archive la semaine prévue quand on passe à une nouvelle semaine (pas quand on relance la même) */
+function archiver(){
+  const l0=isoJ(lundiAVenir()); if(S.dateSemaine>=l0) return;
+  const deja=new Set(S.hist.map(h=>h.d+'|'+h.k));
+  slotsActifs().forEach(k=>{ const id=S.semaine[k]; if(!id) return; const d=isoJ(dateSlot(k)); if(!deja.has(d+'|'+k)) S.hist.push({d,k,id}); });
+  const lim=new Date(); lim.setDate(lim.getDate()-400); S.hist=S.hist.filter(h=>h.d>=isoJ(lim));
+  S.dateSemaine=l0;
+}
+function generer(){ archiver(); const g={}; for(const k in S.garde) if(S.semaine[k]) g[k]=S.semaine[k];
+  S.semaine=g; S.vide={}; S.coche={}; nettoyerSemaine(); ajusterBudget(); if(S.reg.protPlus) ameliorerProt(limiteProt()); sauver(); rendre(); }
 function ajusterBudget(){
   const b = S.reg.budget;
   for(let n=0;n<80;n++){
     const tot=totalSemaine(); if(tot<=b) return true;
-    const ks = slotsActifs().filter(k=>S.semaine[k]).sort((a,c)=>coutRec(recId(S.semaine[c]))-coutRec(recId(S.semaine[a])));
+    const ks = slotsActifs().filter(k=>S.semaine[k] && !S.garde[k]).sort((a,c)=>coutRec(recId(S.semaine[c]))-coutRec(recId(S.semaine[a])));
     let fait=false;
     for(const k of ks){
       const curId=S.semaine[k], cc=coutRec(recId(curId));
       const util=new Set(Object.values(S.semaine));
-      let cands = eligibles(repasDe(k)).filter(r=>!util.has(r.id) && coutRec(r)<cc-0.01);
-      if(!cands.length) cands = eligibles(repasDe(k)).filter(r=>coutRec(r)<cc-0.01);
+      const moins = eligibles(repasDe(k)).filter(r=>coutRec(r)<cc-0.01), rec=recents();
+      let cands = prefere(moins, r=>!util.has(r.id) && !rec.has(r.id), r=>!util.has(r.id));
       cands.sort((a,c)=>coutRec(a)-coutRec(c));
       /* on garde le remplacement seulement s'il baisse vraiment ce qu'on paie (paquets entiers) */
       for(const r of melanger(cands.slice(0,3)).concat(cands.slice(3))){
@@ -398,16 +464,17 @@ function ajusterBudget(){
   return totalSemaine()<=b;
 }
 function changer(k){
-  const cur=S.semaine[k], util=new Set(Object.values(S.semaine));
-  let cands = eligibles(repasDe(k)).filter(r=>r.id!==cur && !util.has(r.id));
-  if(!cands.length) cands = eligibles(repasDe(k)).filter(r=>r.id!==cur);
-  if(!cands.length) return;
+  const cur=S.semaine[k], util=new Set(Object.values(S.semaine)), rec=recents();
+  const tous = eligibles(repasDe(k)).filter(r=>r.id!==cur);
+  if(!tous.length) return;
+  const cands = prefere(tous, r=>!util.has(r.id) && !rec.has(r.id), r=>!util.has(r.id));
+  delete S.garde[k]; delete S.vide[k];
   const ok = cands.filter(r=>totalAvec(k,r.id)<=S.reg.budget);
   const r = ok.length ? hasard(ok) : cands.sort((a,c)=>coutRec(a)-coutRec(c))[0];
   S.semaine[k]=r.id; sauver(); rendre();
 }
 function minimumPossible(){
-  return slotsActifs().reduce((t,k)=>{ const el=eligibles(repasDe(k)); return t+(el.length?Math.min(...el.map(coutRec)):0); },0);
+  return slotsActifs().filter(k=>!estVide(k)).reduce((t,k)=>{ const el=eligibles(repasDe(k)); return t+(el.length?Math.min(...el.map(coutRec)):0); },0);
 }
 
 /* ---------- Protéines ---------- */
@@ -449,7 +516,7 @@ function meilleurBaisse(k,limite){
 function ameliorerProt(limite){
   for(let n=0;n<60;n++){
     let best=null, bk=null;
-    const pleins=slotsActifs().filter(k=>S.semaine[k]);
+    const pleins=slotsActifs().filter(k=>S.semaine[k] && !S.garde[k]);
     for(const k of pleins){ if(protSlot(baseDe(k))>=S.reg.objProt) continue;
       const c=meilleurProt(k,limite); if(c && (!best || c.sc>best.sc)){ best=c; bk=k; } }
     if(!best) for(const k of pleins){ if(protSlot(baseDe(k))<=S.reg.plafProt+0.01) continue;
@@ -460,7 +527,7 @@ function ameliorerProt(limite){
 function plusProt(k){
   const c=meilleurProt(k,limiteProt());
   if(!c){ alert("Pas de recette plus protéinée qui tienne dans le budget"+(S.reg.depass?' (+'+S.reg.depass+' %)':'')+" et sous le plafond de "+S.reg.plafProt+" g."); return; }
-  S.semaine[k]=c.r.id; sauver(); rendre();
+  S.semaine[k]=c.r.id; delete S.garde[k]; sauver(); rendre();
 }
 
 /* ---------- Liste de courses ---------- */
@@ -496,7 +563,7 @@ function partBio(){ const l=listeCourses(), t=l.reduce((s,x)=>s+x.p,0); return t
 function lundiAVenir(){ const d=new Date(); d.setHours(12,0,0,0); const j=(d.getDay()+6)%7; if(j) d.setDate(d.getDate()+7-j); return d; }
 function imprimer(){
   if(!Object.keys(S.semaine).length) nettoyerSemaine();
-  const l0=lundiAVenir(), dt=n=>{ const d=new Date(l0); d.setDate(d.getDate()+n); return d; };
+  const l0=dateJ(S.dateSemaine), dt=n=>{ const d=new Date(l0); d.setDate(d.getDate()+n); return d; };
   const fl=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}), fc=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
   const cel = k => { if(!S.reg.slots[k]) return '<td style="color:#aaa">—</td>';
     const r=recId(S.semaine[k]), d=S.reg.dess[k]?recId(S.semaine[k+'-d']):null;
@@ -522,19 +589,22 @@ function imprimer(){
 }
 
 /* ---------- Affichage ---------- */
-let onglet='semaine', edition=null, filtrePrix='', filtrePlac='';
+let fiche=null, onglet='semaine', edition=null, filtrePrix='', filtrePlac='';
 function rendre(){
   document.getElementById('ver').textContent='v'+VERSION;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===onglet));
   const a=document.getElementById('app');
   a.innerHTML = ({semaine:vSemaine,courses:vCourses,recettes:vRecettes,prix:vPrix,reglages:vReglages})[onglet]()
-    + '<footer>M3DS Menus v'+VERSION+' · fait maison par M3DS · <a href="https://ko-fi.com/m3dslab" target="_blank" rel="noopener">☕ Ko-fi</a></footer>';
+    + '<footer>M3DS Menus v'+VERSION+' · fait maison par M3DS · <a href="https://ko-fi.com/m3dslab" target="_blank" rel="noopener">☕ Ko-fi</a></footer>'
+    + (onglet==='semaine' && fiche ? vFiche(fiche) : '');
+  document.body.style.overflow = onglet==='semaine' && fiche ? 'hidden' : '';
   lier();
+  if(onglet==='semaine') majBandeau();
 }
 function vSemaine(){
   if(!Object.keys(S.semaine).length) nettoyerSemaine();
-  const tot=totalSemaine(), b=S.reg.budget, trop=tot>b, nb=nbRepas(), nd=slotsActifs().length-nb;
-  let h = `<div class="seg">${[[false,'Non bio'],[true,'🌿 Bio']].map(([v,t])=>`<button data-bio="${v}" class="${S.reg.bio===v?'on':''}">${t}</button>`).join('')}</div><div class="carte"><div class="ligne esp"><div><div class="petit">Total à payer (paquets entiers)</div><div class="total" style="color:${trop?'var(--rouge)':'var(--vert)'}">${eur(tot)}</div></div>
+  const tot=totalSemaine(), b=S.reg.budget, trop=tot>b, nb=nbRepas(), nd=slotsActifs().filter(k=>k.endsWith('-d')&&S.semaine[k]).length;
+  let h = vBandeau() + `<div class="seg">${[[false,'Non bio'],[true,'🌿 Bio']].map(([v,t])=>`<button data-bio="${v}" class="${S.reg.bio===v?'on':''}">${t}</button>`).join('')}</div><div class="carte"><div class="ligne esp"><div><div class="petit">Total à payer (paquets entiers)</div><div class="total" style="color:${trop?'var(--rouge)':'var(--vert)'}">${eur(tot)}</div></div>
    <div><div class="petit">Budget</div><input type="number" id="budget" min="0" step="1" value="${b}"> €</div></div>
    <div class="barre ${trop?'trop':''}"><div style="width:${Math.min(100,b?tot/b*100:0)}%"></div></div>
    <div class="petit">${nb} repas + ${nd} desserts · ${S.reg.pers} pers. · ${nb?eur(tot/nb/S.reg.pers):'-'} par personne et par repas · ${({moins:'magasin le moins cher par article',lidl:'tout chez Lidl',leclerc:'tout chez Leclerc'})[S.reg.mag]}${S.reg.bio?' · <b style="color:var(--vert)">🌿 '+partBio()+' % bio</b>':''}</div>
@@ -545,19 +615,97 @@ function vSemaine(){
   const margeOk = trop && S.reg.protPlus && S.reg.depass>0 && tot<=limiteProt()+0.001;
   if(margeOk) h += `<div class="alerte">💪 Dépassement de ${eur(tot-b)} autorisé par le mode Protéines+ (+${S.reg.depass} % maximum).</div>`;
   else if(trop) h += `<div class="alerte">⚠️ Le total dépasse le budget de ${eur(tot-b)}. Appuie sur « Ajuster au budget ». Minimum estimé avec vos recettes (au prorata) : ${eur(minimumPossible())}.</div>`;
+  /* v1.0.7 : cartes de repas par jour */
   JOURS.forEach(([j,nomJ])=>{
-    const ks=REPAS.filter(([m])=>S.reg.slots[j+'-'+m]); if(!ks.length) return;
-    const pj=ks.reduce((t,[m])=>t+protSlot(j+'-'+m),0);
-    h += `<div class="jour">${nomJ} <span class="petit" style="font-weight:400">· 💪 ${gP(pj)} par pers.</span></div>`;
-    const ligne = (k,tag,st) => { const r=recId(S.semaine[k]), d=k.endsWith('-d');
-      const pr = !r ? '' : d ? `<br><span class="pp gr">+${gP(protPers(r))} prot.</span>` : (()=>{ const p=protSlot(k); return `<br><span class="pp ${classeProt(p)}" title="Protéines par personne, dessert compris">💪 ${gP(p)}/pers.</span>`; })();
-      return `<div class="repas" style="${st}"><span class="tag">${tag}</span><span class="nom">${r?esc(r.nom)+pr:'<i class="petit">Aucune recette disponible</i>'}</span><span class="prix">${r?eur(coutRec(r)):''}</span><button class="btn sec pt" data-plus="${k}" title="+ protéines">💪</button><button class="btn sec pt" data-chg="${k}" title="Changer">🔄</button></div>`; };
-    ks.forEach(([m,nomM])=>{ const k=j+'-'+m;
-      h += ligne(k,nomM,'');
-      if(S.reg.dess[k]) h += ligne(k+'-d','🍮 Dessert','margin-left:18px;background:#fbfaf6'); });
+    const ks=REPAS.filter(([m])=>S.reg.slots[j+'-'+m]);
+    const pj=ks.reduce((t,[m])=>t+protSlot(j+'-'+m),0), cj=ks.reduce((t,[m])=>{ const k=j+'-'+m; return t+[k,k+'-d'].reduce((u,x)=>{ const r=recId(S.semaine[x]); return u+(r?coutRec(r):0); },0); },0);
+    h += `<div class="jbloc" id="j-${j}"><div class="jour">${nomJ} ${dateSlot(j).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} <span class="petit" style="font-weight:400">· ≈ ${eur(cj)} · 💪 ${gP(pj)} par pers.</span></div>`;
+    REPAS.forEach(([m,nomM])=>{ const k=j+'-'+m;
+      if(!S.reg.slots[k]){ h += `<button class="ajout off" data-act="${k}">➕ Ajouter un ${nomM.toLowerCase()}</button>`; return; }
+      const r=recId(S.semaine[k]);
+      if(!r){ h += `<div class="rc" style="cursor:default"><div class="lab"><span>${nomM}</span>${S.vide[k]?'<span class="badge" style="background:#f0f1ee;color:var(--gris)">vidé</span>':''}</div>`
+        + (eligibles(m).length ? `<button class="ajout" data-remplir="${k}">➕ Ajouter un ${nomM.toLowerCase()}</button>` : '<i class="petit">Aucune recette disponible</i>') + '</div>'; return; }
+      const p=protSlot(k);
+      h += `<div class="rc" data-fiche="${k}" role="button" tabindex="0"><div class="lab"><span>${nomM}</span>${S.garde[k]?'<span class="badge">🔒 gardé</span>':''}</div>
+        <div class="rn">${esc(r.nom)}</div>
+        <div class="pills"><span class="pill">${eur(coutRec(r))}</span><span class="pp ${classeProt(p)}" style="margin-top:0" title="Protéines par personne, dessert compris">💪 ${gP(p)}/pers.</span></div>`;
+      if(S.reg.dess[k]){ const d=recId(S.semaine[k+'-d']);
+        h += d ? `<div class="dz" data-fiche="${k}-d" role="button" tabindex="0"><span>🍮 <b>Dessert :</b> ${esc(d.nom)}${S.garde[k+'-d']?' 🔒':''}</span><span class="petit" style="white-space:nowrap">${eur(coutRec(d))}</span></div>`
+          : `<div class="dz">${eligibles('dessert').length?`<button class="ajout" data-remplir="${k}-d">➕ Ajouter un dessert</button>`:'<i class="petit">Aucun dessert disponible</i>'}</div>`; }
+      h += '</div>';
+    });
+    h += '</div>';
   });
   return h;
 }
+/* ---------- v1.0.7 : bandeau de jours ---------- */
+function vBandeau(){
+  const l0=dateJ(S.dateSemaine), d6=dateSlot('dim'), auj=isoJ(new Date());
+  const m0=l0.toLocaleDateString('fr-FR',{month:'long'}), m6=d6.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const mois = (m0===d6.toLocaleDateString('fr-FR',{month:'long'}) ? m6 : m0+' – '+m6).toUpperCase();
+  return `<div class="bandeau" id="bandeau"><div class="mois">${mois}</div><div class="js">${JOURS.map(([j,n])=>{ const d=dateSlot(j);
+    const plein=REPAS.some(([m])=>S.reg.slots[j+'-'+m] && S.semaine[j+'-'+m]);
+    return `<button data-jour="${j}" class="${isoJ(d)===auj?'auj':''}" aria-label="${n} ${d.getDate()}"><span class="jj">${n.slice(0,3).toLowerCase()}.</span><span class="rond">${d.getDate()}</span><span class="pt ${plein?'plein':''}"></span></button>`; }).join('')}</div></div>`;
+}
+/* jour en surbrillance = premier jour visible sous le bandeau */
+function majBandeau(){
+  const b=$('bandeau'); if(!b) return; const bas=b.getBoundingClientRect().bottom+12;
+  let sel=JOURS[0][0]; document.querySelectorAll('.jbloc').forEach(x=>{ if(x.getBoundingClientRect().top<=bas) sel=x.id.slice(2); });
+  if(innerHeight+scrollY>=document.body.scrollHeight-4 && scrollY>0){ const l=document.querySelectorAll('.jbloc'); if(l.length){ const v=[...l].filter(x=>x.getBoundingClientRect().top<innerHeight); if(v.length && v[0].getBoundingClientRect().top>bas) sel=v[0].id.slice(2); } }
+  b.querySelectorAll('[data-jour]').forEach(x=>x.classList.toggle('sel',x.dataset.jour===sel));
+}
+let rafB=0; addEventListener('scroll',()=>{ if(onglet!=='semaine' || rafB) return; rafB=requestAnimationFrame(()=>{ rafB=0; majBandeau(); }); },{passive:true});
+
+/* ---------- v1.0.7 : fiche repas ---------- */
+const sansAccent = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function infoHist(id){
+  const l=S.hist.filter(h=>h.id===id).map(h=>h.d).sort(), auj=isoJ(new Date());
+  const deux=new Date(); deux.setMonth(deux.getMonth()-2);
+  return {n2:l.filter(d=>d>=isoJ(deux)).length, n:l.length, der:l.length?l[l.length-1]:null, il:l.length?ecartJ(l[l.length-1],auj):null};
+}
+function vFiche(k){
+  const r=recId(S.semaine[k]); if(!r){ fiche=null; return ''; }
+  const d=k.endsWith('-d'), b=baseDe(k), m=REPAS.find(([x])=>x===b.split('-')[1])[1];
+  const jour=dateSlot(b).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'}).toUpperCase();
+  const p=d?protPers(r):protSlot(b), hi=infoHist(r.id), rec=recents(), aut=new Set(Object.entries(S.semaine).filter(([x])=>x!==k).map(([,v])=>v));
+  const ings=Object.keys(r.ings).map(id=>S.ing[id]).filter(Boolean);
+  const tags=[ (S.reg.exclGluten && !ings.some(i=>i.gluten))?'sans gluten':'', (S.reg.exclPorc && !ings.some(i=>i.porc))?'sans porc':'' ].filter(Boolean).join(' · ');
+  const alts=eligibles(repasDe(k)).filter(x=>x.id!==r.id).map(x=>{ const h=infoHist(x.id), re=rec.has(x.id), ds=aut.has(x.id);
+    return {x,h,re,ds,c:coutRec(x),rang:(re?2:0)+(ds?1:0)}; }).sort((a,c)=>a.rang-c.rang || a.c-c.c);
+  let h=`<div id="voile" data-fermer="1"></div><div id="fiche" role="dialog" aria-modal="true" aria-label="Fiche repas">
+   <div class="poignee"></div>
+   <div class="tete"><span>${jour} · ${d?'DESSERT DU '+m.toUpperCase():m.toUpperCase()}</span><button class="x" data-fermer="1" aria-label="Fermer">×</button></div>
+   <h2>${d?'🍮 ':''}${esc(r.nom)}</h2>
+   <div class="pills"><span class="pill">${eur(coutRec(r))} · ${S.reg.pers} pers.</span><span class="pp ${d?'gr':classeProt(p)}" style="margin-top:0">💪 ${gP(p)} / pers.${d?'':' (dessert compris)'}</span>${tags?`<span class="pill">${tags.charAt(0).toUpperCase()+tags.slice(1)}</span>`:''}</div>
+   <div class="acts"><button data-garde="${k}" class="${S.garde[k]?'on':''}">${S.garde[k]?'🔒 Gardé':'🔓 Garder'}</button><button data-chg="${k}">🔄 Changer</button><button data-plus="${k}">💪 Plus</button><button data-vider="${k}" class="dang">🗑️ Vider</button></div>
+   <div class="petit">🔒 Un plat gardé reste en place quand tu fais « Nouvelle semaine », « Ajuster au budget » ou le mode Protéines+.${d?'':' 🗑️ Vider = pas de repas à prévoir (restes, sortie…).'}</div>
+   <div class="hist"><b>Historique</b> · ${hi.n?`servi ${hi.n2} fois en 2 mois<br><span class="petit">Dernière fois : ${dateJ(hi.der).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'})} (${hi.il>0?'il y a '+hi.il+' jour'+(hi.il>1?'s':''):'cette semaine'})</span>`:'pas encore servi'}</div>
+   <h3 style="margin:4px 0 0">Choisir un autre ${d?'dessert':'plat'}</h3>
+   <input id="frech" type="search" placeholder="🔍 Rechercher" aria-label="Rechercher un plat" style="width:100%">
+   <div class="liste">${alts.length?alts.map(a=>`<button class="alt ${a.re?'rec':''}" data-choisir="${a.x.id}" data-nom="${esc(sansAccent(a.x.nom))}"><span><span class="an">${esc(a.x.nom)}</span><span class="as">${a.h.n?'Servi il y a '+a.h.il+' jour'+(a.h.il>1?'s':''):'Jamais servi'}${a.re?' · évité':''}${a.ds?' · déjà dans la semaine':''}</span></span><span class="ap">${eur(a.c)}<br>💪 ${gP(protPers(a.x))}</span></button>`).join(''):'<div class="petit" style="padding:10px">Aucune autre recette possible.</div>'}</div>
+  </div>`;
+  return h;
+}
+function ouvrirFiche(k){ fiche=k; try{ history.pushState({fiche:1},''); }catch(e){} rendre(); }
+function fermerFiche(){ if(history.state && history.state.fiche){ history.back(); return; } fiche=null; rendre(); }
+addEventListener('popstate',()=>{ if(fiche){ fiche=null; rendre(); } });
+/* remplit une case vide (ou active un repas désactivé) avec un plat dans le budget */
+function remplir(k){ const b=baseDe(k);
+  if(!S.reg.slots[b]) S.reg.slots[b]=true;
+  delete S.vide[b]; delete S.vide[k];
+  nettoyerSemaine();   /* remplit les cases vides au hasard… */
+  [b,b+'-d'].forEach(x=>{ if(S.semaine[x] && totalSemaine()>S.reg.budget) changer0(x); });   /* …puis reste dans le budget si possible */
+  sauver(); rendre();
+}
+function changer0(k){ const cur=S.semaine[k], util=new Set(Object.values(S.semaine)), rec=recents();
+  const tous=eligibles(repasDe(k)); if(!tous.length) return; const ok=tous.filter(r=>totalAvec(k,r.id)<=S.reg.budget);
+  if(!ok.length){ S.semaine[k]=tous.sort((a,c)=>coutRec(a)-coutRec(c))[0].id; return; }
+  S.semaine[k]=hasard(prefere(ok, r=>(r.id===cur||!util.has(r.id)) && !rec.has(r.id), r=>r.id===cur||!util.has(r.id))).id; }
+function vider(k){ const b=baseDe(k), d=k.endsWith('-d');
+  if(!d){ S.vide[b]=true; delete S.semaine[b]; delete S.semaine[b+'-d']; delete S.garde[b]; delete S.garde[b+'-d']; }
+  else { S.vide[k]=true; delete S.semaine[k]; delete S.garde[k]; }
+  sauver(); if(history.state && history.state.fiche){ history.back(); return; } fiche=null; rendre(); }
+
 function vCourses(){
   if(!Object.keys(S.semaine).length) nettoyerSemaine();
   const vc = `<div class="seg">${[['achat','🛒 À acheter'],['placard','🏠 Placard']].map(([v,t])=>`<button data-vcourses="${v}" class="${S.reg.vueCourses===v?'on':''}">${t}</button>`).join('')}</div>`;
@@ -670,7 +818,8 @@ function vReglages(){
     <span>Magasin</span><span><select id="smag"><option value="moins" ${S.reg.mag==='moins'?'selected':''}>Le moins cher par article</option><option value="lidl" ${S.reg.mag==='lidl'?'selected':''}>Tout chez Lidl</option><option value="leclerc" ${S.reg.mag==='leclerc'?'selected':''}>Tout chez Leclerc</option></select></span>
     <span>🌿 Produits bio (quand ils existent)</span><span><input type="checkbox" id="sbio" ${S.reg.bio?'checked':''}></span>
     <span>Exclure le gluten</span><span><input type="checkbox" id="sg" ${S.reg.exclGluten?'checked':''}></span>
-    <span>Exclure le porc</span><span><input type="checkbox" id="sp" ${S.reg.exclPorc?'checked':''}></span></div></div>
+    <span>Exclure le porc</span><span><input type="checkbox" id="sp" ${S.reg.exclPorc?'checked':''}></span>
+    <span>Éviter les plats servis il y a moins de (jours, 0 = non)</span><span><input type="number" id="srec" min="0" max="60" step="1" value="${S.reg.recentJ}"></span></div></div>
    <div class="carte"><h2>💪 Protéines</h2><div class="grille" style="grid-template-columns:1fr auto">
     <span>Objectif (g par pers. et par repas)</span><span><input type="number" id="sobj" min="0" max="100" step="1" value="${S.reg.objProt}"></span>
     <span>Plafond (g par pers. et par repas)</span><span><input type="number" id="splaf" min="0" max="150" step="1" value="${S.reg.plafProt}"></span>
@@ -696,6 +845,17 @@ function lier(){
   if($('impc')) $('impc').onchange = e=>{ S.reg.impCourses=e.target.checked; sauver(); };
   if($('fit')) $('fit').onclick = ()=>{ if(!ajusterBudget()) alert("Impossible de rentrer dans le budget avec les recettes actuelles.\nMinimum possible : "+eur(minimumPossible())); else if(S.reg.protPlus) ameliorerProt(S.reg.budget); sauver(); rendre(); };
   on('[data-chg]','click',e=>changer(e.currentTarget.dataset.chg));
+  // v1.0.7 : bandeau, cartes, fiche
+  on('[data-jour]','click',e=>{ const x=$('j-'+e.currentTarget.dataset.jour); if(x) x.scrollIntoView({behavior:'smooth',block:'start'}); });
+  on('[data-fiche]','click',e=>{ e.stopPropagation(); ouvrirFiche(e.currentTarget.dataset.fiche); });
+  on('[data-fiche]','keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); ouvrirFiche(e.currentTarget.dataset.fiche); } });
+  on('[data-remplir]','click',e=>remplir(e.currentTarget.dataset.remplir));
+  on('[data-act]','click',e=>remplir(e.currentTarget.dataset.act));
+  on('[data-fermer]','click',fermerFiche);
+  on('[data-garde]','click',e=>{ const k=e.currentTarget.dataset.garde; if(S.garde[k]) delete S.garde[k]; else S.garde[k]=true; sauver(); rendre(); });
+  on('[data-vider]','click',e=>vider(e.currentTarget.dataset.vider));
+  on('[data-choisir]','click',e=>{ const k=fiche; S.semaine[k]=e.currentTarget.dataset.choisir; delete S.garde[k]; sauver(); fermerFiche(); });
+  if($('frech')) $('frech').oninput = e=>{ const q=sansAccent(e.target.value.trim()); document.querySelectorAll('[data-choisir]').forEach(b=>b.style.display=!q||b.dataset.nom.includes(q)?'':'none'); };
   on('[data-plus]','click',e=>plusProt(e.currentTarget.dataset.plus));
   on('[data-mag]','click',e=>majReg(()=>S.reg.mag=e.currentTarget.dataset.mag));
   on('[data-bio]','click',e=>majReg(()=>S.reg.bio=e.currentTarget.dataset.bio==='true'));
@@ -761,6 +921,7 @@ function lier(){
   if($('smag')) $('smag').onchange = e=>{ S.reg.mag=e.target.value; sauver(); };
   if($('sg')) $('sg').onchange = e=>majReg(()=>S.reg.exclGluten=e.target.checked);
   if($('sp')) $('sp').onchange = e=>majReg(()=>S.reg.exclPorc=e.target.checked);
+  if($('srec')) $('srec').onchange = e=>{ S.reg.recentJ=Math.min(60,Math.max(0,Math.round(num(e.target.value)??14))); e.target.value=S.reg.recentJ; sauver(); };
   if($('sobj')) $('sobj').onchange = e=>{ S.reg.objProt=Math.max(0,num(e.target.value)??25); sauver(); };
   if($('splaf')) $('splaf').onchange = e=>{ S.reg.plafProt=Math.max(0,num(e.target.value)??35); sauver(); };
   if($('sprot')) $('sprot').onchange = e=>{ S.reg.protPlus=e.target.checked; sauver(); };
@@ -777,7 +938,8 @@ function lier(){
 }
 function lierSuppl(){ document.querySelectorAll('[data-suppl]').forEach(b=>b.onclick=()=>b.closest('.ingrow').remove()); }
 
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{ onglet=b.dataset.t; edition=null; rendre(); scrollTo(0,0); }));
+addEventListener('keydown',e=>{ if(e.key==='Escape' && fiche) fermerFiche(); });
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{ onglet=b.dataset.t; edition=null; if(fiche){ fiche=null; if(history.state && history.state.fiche) history.back(); } rendre(); scrollTo(0,0); }));
 S = charger();
 if(!Object.keys(S.semaine).length){ nettoyerSemaine(); ajusterBudget(); } else nettoyerSemaine();
 sauver();

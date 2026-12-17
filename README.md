@@ -16,6 +16,8 @@ Planificateur de repas de la semaine selon un budget courses, pensé pour la fam
 - 🖨️ Menu de la semaine imprimable (A4), desserts bien visibles, avec la liste de courses en page 2 en option.
 - 📦 **Paquets** : taille et prix du paquet par magasin (prix au kilo calculé) ; liste de courses en paquets entiers et budget sur ce que l'on paie vraiment.
 - 🏠 **Placard** : ✅ J'en ai / 🟠 Bientôt fini / ⬜ Je n'en ai pas, bloc « Déjà au placard » et bouton « 📦 Tout ranger » après les courses (épicerie, conserves, sans gluten, surgelés).
+- 📅 **Bandeau de jours** lun.–dim. avec les dates de la semaine ; un repas vide ou désactivé s'affiche en pointillés « ➕ Ajouter ».
+- 🍽️ **Fiche repas** (toucher un repas) : 🔒 garder (le plat ne bouge plus quand on régénère ou ajuste le budget), 🔄 changer, 💪 plus de protéines, 🗑️ vider, historique et choix d'un autre plat avec recherche. Les plats servis récemment (14 jours, réglable) sont évités.
 
 ## À savoir
 - Les prix de départ sont des **estimations** : à corriger avec vos tickets.

@@ -66,6 +66,13 @@ td input[type=number]{width:62px}
 .pp.bas{background:#fff4e5;color:#8a4b08}
 .pp.haut{background:#fdecea;color:var(--rouge)}
 .pp.gr{background:#f0f1ee;color:var(--gris)}
+.pk{display:flex;flex-direction:column;gap:3px;margin-top:3px}
+.pk input{border-style:dashed}
+.tri{display:flex;gap:3px}
+.tri button{border:1px solid var(--bord);background:#fff;border-radius:7px;padding:4px 7px;font-size:.95rem;cursor:pointer;opacity:.45}
+.tri button.on{background:var(--vert2);border-color:var(--vert);opacity:1}
+details.plac{margin-top:4px}
+details.plac summary{cursor:pointer;font-weight:600;color:var(--vert);padding:4px 0}
 #impr{display:none}
 @media print{
  @page{size:A4;margin:12mm}
@@ -79,6 +86,7 @@ td input[type=number]{width:62px}
  #impr th{background:#e6f2ea;color:#2e7d4f}
  #impr td.j{font-weight:700;width:17%;white-space:nowrap}
  #impr .ds{font-size:10pt;color:#555;margin-top:4px}
+ #impr .dz{font-size:11.5pt;color:#000;font-weight:600;margin-top:6px}
  #impr .pied{margin-top:8px;font-size:9.5pt;color:#444;display:flex;justify-content:space-between}
  #impr .p2{break-before:page;page-break-before:always}
  #impr .cols{columns:2;column-gap:10mm;font-size:9.5pt}
@@ -105,7 +113,7 @@ footer a{color:var(--vert)}
   <button data-t="reglages"><span>⚙️</span>Réglages</button>
 </nav>
 <script>
-const VERSION = '1.0.5';
+const VERSION = '1.0.6';
 const CLE = 'm3dsMenus';
 const JOURS = [['lun','Lundi'],['mar','Mardi'],['mer','Mercredi'],['jeu','Jeudi'],['ven','Vendredi'],['sam','Samedi'],['dim','Dimanche']];
 const REPAS = [['midi','Midi'],['diner','Dîner']];
@@ -241,13 +249,24 @@ const desDefaut = () => DES0.map(([nom,ings],i)=>({id:'d'+(i+1),nom,type:'desser
 /* Relevé Leclerc Drive Saint-Grégoire du 17/12/2026 : [prix classique, prix bio] */
 const RELEVE_DATE = '2026-12-17';
 const RELEVE = {"pdt":[0.93,2.19],"carotte":[1.15,1.99],"oignon":[1.13,2.79],"ail":[0.39,0.8],"courgette":[2.39,3.99],"tomate":[1.99,4.98],"poivron":[0.5,1.0],"champi":[4.75,12.95],"poireau":[2.49,4.65],"brocoli":[2.48,4.98],"salade":[0.89,null],"citron":[0.24,0.5],"avocat":[0.66,1.5],"patdouce":[2.4,3.47],"concombre":[1.29,1.79],"potiron":[1.99,2.49],"poulet_cuisse":[3.48,null],"poulet_filet":[9.49,null],"dinde":[10.4,null],"boeuf_hache":[16.24,24.83],"saucisse_vol":[3.91,null],"merguez":[14.52,21.78],"jambon_dinde":[1.68,null],"saumon":[20.41,43.45],"thon":[1.3,null],"oeufs":[0.18,0.34],"creme":[2.48,5.58],"lait":[0.99,1.08],"beurre":[9.16,11.96],"emmental":[7.04,11.28],"mozza":[0.71,1.19],"parmesan":[19.83,33.2],"reblochon":[3.67,null],"riz":[1.09,3.9],"quinoa":[5.43,6.9],"polenta":[2.46,null],"lentilles":[1.54,4.6],"farine_sarr":[2.68,null],"maizena":[3.08,null],"huile":[6.41,9.69],"laitcoco":[3.1,5.93],"bouillon":[0.53,1.31],"curry":[0.57,1.25],"paprika":[0.59,null],"pesto":[1.29,1.8],"pchiches":[0.56,1.05],"hrouges":[0.53,3.12],"tomconc":[0.99,2.0],"passata":[1.82,null],"mais":[0.57,null],"pates_sg":[3.98,null],"tortillas_sg":[1.69,null],"hverts":[1.23,6.08],"epinards":[1.29,3.15],"ppois":[2.27,3.98],"colin":[7.95,null],"crevettes":[18.45,null],"frites":[1.82,3.58],"pommes":[1.5,2.66],"bananes":[1.11,2.22],"poires":[1.99,4.56],"oranges":[1.33,3.1],"kiwi":[0.36,0.58],"yaourt":[0.14,0.2],"fromblanc":[1.67,3.52],"chocolat":[1.43,2.93],"sucre":[0.75,null],"sucrevan":[0.79,2.02],"miel":[1.94,2.99],"amande":[12.48,26.5],"cannelle":[1.0,null],"agar":[2.46,1.99],"fruitsrouges":[7.68,null]};
+/* v1.0.6 : taille des paquets Leclerc (d'après releve_leclerc.md), dans l'unité de l'ingrédient (kg, L ou pièces) */
+const COND0 = {pdt:1.5,carotte:2,oignon:1.5,ail:5,courgette:1,tomate:1,poivron:2,champi:.2,poireau:1,brocoli:.4,salade:1,citron:5,avocat:3,
+ patdouce:1,concombre:1,potiron:1,poulet_cuisse:1.4,poulet_filet:1,dinde:.72,boeuf_hache:.5,jambon_dinde:1,saumon:.44,thon:1,oeufs:10,
+ creme:.5,lait:6,beurre:.25,emmental:.5,mozza:1,reblochon:1,riz:1,quinoa:.4,polenta:.5,lentilles:.5,farine_sarr:1,laitcoco:.2,bouillon:1,
+ curry:1,paprika:1,pesto:1,pchiches:1,hrouges:1,tomconc:1,mais:1,pates_sg:.4,tortillas_sg:1,hverts:1,epinards:1,ppois:.56,colin:1,
+ frites:.6,pommes:2,bananes:.72,poires:1,oranges:1.5,yaourt:16,fromblanc:1,chocolat:1,sucre:1,sucrevan:1,miel:1,cannelle:1,agar:1,fruitsrouges:.65};
+/* v1.0.6 : placard — produits cochés « J'en ai » au départ ; rayons rangés par « Tout ranger » (pas le frais) */
+const PLACARD0 = ['huile','sucre','sucrevan','maizena','curry','paprika','cannelle','bouillon','miel','agar','tamari'];
+const RANGEABLES = ['ep','co','sg','su'];
+const placardDefaut = () => { const p={}; PLACARD0.forEach(id=>p[id]='ok'); return p; };
+const champCond = m => m==='lidl' ? 'condLidl' : 'condLeclerc';
 function appliquerReleve(ing, force){
   for(const id in RELEVE){ const i=ing[id]; if(!i) continue; const [c,b]=RELEVE[id];
     const d0=ING0.find(a=>a[0]===id), def=d0?d0[5]:undefined;
     if(c!=null && (force || i.leclerc===def || i.leclerc==null)){ i.leclerc=c; i.date=RELEVE_DATE; }
     if(b!=null && i.leclercBio==null) i.leclercBio=b; }
 }
-function ingDefaut(){ const ing={}, d=today(); ING0.forEach(([id,nom,ray,u,l,e,c])=>{ing[id]={id,nom,ray,u,lidl:l,leclerc:e,lidlBio:null,leclercBio:null,verif:!!c,gluten:false,porc:false,prot:PROT0[id]??null,date:d};}); return ing; }
+function ingDefaut(){ const ing={}, d=today(); ING0.forEach(([id,nom,ray,u,l,e,c])=>{ing[id]={id,nom,ray,u,lidl:l,leclerc:e,lidlBio:null,leclercBio:null,verif:!!c,gluten:false,porc:false,prot:PROT0[id]??null,condLidl:null,condLeclerc:COND0[id]??null,date:d};}); return ing; }
 
 function defauts(){
   const ing = ingDefaut(); appliquerReleve(ing,true);
@@ -255,9 +274,9 @@ function defauts(){
   JOURS.forEach(([j])=>{slots[j+'-diner']=true; slots[j+'-midi']=(j==='sam'||j==='dim'); dess[j+'-diner']=true; dess[j+'-midi']=true;});
   return {
     v:VERSION,
-    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats',impCourses:true,bio:false},
+    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats',impCourses:true,bio:false,vueCourses:'achat',placSem:false},
     releve:RELEVE_DATE,
-    ing,
+    ing, placard:placardDefaut(),
     rec:recDefaut().concat(desDefaut()),
     semaine:{}, coche:{}, recSupp:[], ingSupp:[]
   };
@@ -279,7 +298,10 @@ function completer(o){
   const ing0 = ingDefaut();
   for(const id in ing0){ if(!o.ing[id] && !o.ingSupp.includes(id)) o.ing[id]=ing0[id]; }
   for(const id in o.ing){ if(o.ing[id].prot===undefined) o.ing[id].prot = ing0[id] ? ing0[id].prot : null;
-    if(o.ing[id].lidlBio===undefined) o.ing[id].lidlBio=null; if(o.ing[id].leclercBio===undefined) o.ing[id].leclercBio=null; }
+    if(o.ing[id].lidlBio===undefined) o.ing[id].lidlBio=null; if(o.ing[id].leclercBio===undefined) o.ing[id].leclercBio=null;
+    /* v1.0.6 : tailles de paquets (ajoutées seulement si absentes) */
+    if(o.ing[id].condLidl===undefined) o.ing[id].condLidl=null; if(o.ing[id].condLeclerc===undefined) o.ing[id].condLeclerc=COND0[id]??null; }
+  if(!o.placard || typeof o.placard!=='object') o.placard = placardDefaut();
   /* v1.0.5 : prix Leclerc relevés, sans écraser les prix modifiés à la main */
   if(o.releve!==RELEVE_DATE){ appliquerReleve(o.ing,false); o.releve=RELEVE_DATE; }
   const ids = new Set(o.rec.map(r=>r.id));
@@ -336,7 +358,10 @@ const repasDe = k => k.endsWith('-d') ? 'dessert' : k.split('-')[1];
 function slotsActifs(){ const l=[]; JOURS.forEach(([j])=>REPAS.forEach(([m])=>{ const k=j+'-'+m; if(S.reg.slots[k]){ l.push(k); if(S.reg.dess[k]) l.push(k+'-d'); } })); return l; }
 const nbRepas = () => slotsActifs().filter(k=>!k.endsWith('-d')).length;
 const TYPES = {both:'Midi et dîner',diner:'Dîner',midi:'Midi',dessert:'Dessert rapide'};
-function totalSemaine(){ return slotsActifs().reduce((t,k)=>{ const r=recId(S.semaine[k]); return t+(r?coutRec(r):0); },0); }
+/* v1.0.6 : total = ce que l'on paie vraiment (paquets entiers, hors placard) ; totalConso = valeur consommée au prorata */
+function totalSemaine(){ return calcAchats().achat.reduce((t,x)=>t+x.p,0); }
+function totalConso(){ return slotsActifs().reduce((t,k)=>{ const r=recId(S.semaine[k]); return t+(r?coutRec(r):0); },0); }
+function totalAvec(k,id){ const c=S.semaine[k]; S.semaine[k]=id; const t=totalSemaine(); if(c===undefined) delete S.semaine[k]; else S.semaine[k]=c; return t; }
 
 /* ---------- Génération de la semaine ---------- */
 function nettoyerSemaine(){
@@ -354,15 +379,19 @@ function generer(){ S.semaine={}; S.coche={}; nettoyerSemaine(); ajusterBudget()
 function ajusterBudget(){
   const b = S.reg.budget;
   for(let n=0;n<80;n++){
-    if(totalSemaine()<=b) return true;
+    const tot=totalSemaine(); if(tot<=b) return true;
     const ks = slotsActifs().filter(k=>S.semaine[k]).sort((a,c)=>coutRec(recId(S.semaine[c]))-coutRec(recId(S.semaine[a])));
     let fait=false;
     for(const k of ks){
-      const cur=recId(S.semaine[k]), cc=coutRec(cur);
+      const curId=S.semaine[k], cc=coutRec(recId(curId));
       const util=new Set(Object.values(S.semaine));
       let cands = eligibles(repasDe(k)).filter(r=>!util.has(r.id) && coutRec(r)<cc-0.01);
       if(!cands.length) cands = eligibles(repasDe(k)).filter(r=>coutRec(r)<cc-0.01);
-      if(cands.length){ cands.sort((a,c)=>coutRec(a)-coutRec(c)); S.semaine[k]=hasard(cands.slice(0,3)).id; fait=true; break; }
+      cands.sort((a,c)=>coutRec(a)-coutRec(c));
+      /* on garde le remplacement seulement s'il baisse vraiment ce qu'on paie (paquets entiers) */
+      for(const r of melanger(cands.slice(0,3)).concat(cands.slice(3))){
+        S.semaine[k]=r.id; if(totalSemaine()<tot-0.01){ fait=true; break; } S.semaine[k]=curId; }
+      if(fait) break;
     }
     if(!fait) return false;
   }
@@ -373,8 +402,7 @@ function changer(k){
   let cands = eligibles(repasDe(k)).filter(r=>r.id!==cur && !util.has(r.id));
   if(!cands.length) cands = eligibles(repasDe(k)).filter(r=>r.id!==cur);
   if(!cands.length) return;
-  const reste = totalSemaine() - (recId(cur)?coutRec(recId(cur)):0);
-  const ok = cands.filter(r=>reste+coutRec(r)<=S.reg.budget);
+  const ok = cands.filter(r=>totalAvec(k,r.id)<=S.reg.budget);
   const r = ok.length ? hasard(ok) : cands.sort((a,c)=>coutRec(a)-coutRec(c))[0];
   S.semaine[k]=r.id; sauver(); rendre();
 }
@@ -398,8 +426,8 @@ function meilleurProt(k,limite){
       if(r.id===cur || (libres && autres.has(r.id))) return;
       S.semaine[k]=r.id; const p=protSlot(b); S.semaine[k]=cur;
       const g=p-pc; if(g<=0.5 || p>S.reg.plafProt+0.01) return;
-      const c=coutRec(r); if(tot-cc+c>limite+0.001) return;
-      const ex=c-cc, sc = ex<=0 ? 1e6+g-ex : g/ex;
+      const t=totalAvec(k,r.id); if(t>limite+0.001) return;
+      const ex=t-tot, sc = ex<=0 ? 1e6+g-ex : g/ex;
       if(!best || sc>best.sc) best={r,g,sc};
     }); return best; };
   return essai(true) || essai(false);
@@ -413,8 +441,8 @@ function meilleurBaisse(k,limite){
     if(r.id===cur || autres.has(r.id)) return;
     S.semaine[k]=r.id; const p=protSlot(b); S.semaine[k]=cur;
     if(p>S.reg.plafProt+0.01) return;
-    const c=coutRec(r); if(tot-cc+c>limite+0.001) return;
-    const sc=(p>=S.reg.objProt-0.01?1e6:p*100)-(c-cc);
+    const t=totalAvec(k,r.id); if(t>limite+0.001) return;
+    const sc=(p>=S.reg.objProt-0.01?1e6:p*100)-(t-tot);
     if(!best || sc>best.sc) best={r,sc};
   }); return best;
 }
@@ -436,11 +464,31 @@ function plusProt(k){
 }
 
 /* ---------- Liste de courses ---------- */
-function listeCourses(){
-  const tot={}, k=echelle();
+/* v1.0.6 : paquets entiers + placard. achat = à acheter (compté au budget), placard = déjà à la maison (non compté) */
+function calcAchats(){
+  const tot={}, k=echelle(), P=S.placard||{};
   slotsActifs().forEach(s=>{ const r=recId(S.semaine[s]); if(!r) return; for(const id in r.ings){ tot[id]=(tot[id]||0)+r.ings[id]*k; } });
-  return Object.keys(tot).map(id=>{ const i=S.ing[id]; if(!i) return null; const p=prixIng(i); return {i,q:tot[id],p:p?p.p*tot[id]:0,mag:p?p.mag:null,bio:!!(p&&p.bio)}; }).filter(Boolean);
+  for(const id in P) if(P[id]==='bientot' && S.ing[id] && !(id in tot)) tot[id]=0;
+  const achat=[], placard=[];
+  for(const id in tot){ const i=S.ing[id]; if(!i) continue; const q=tot[id];
+    if(P[id]==='ok'){ placard.push({i,q}); continue; }
+    const pr=prixIng(i), t=pr ? i[champCond(pr.mag)] : null;
+    let n=0, p=0, approx=false;
+    if(pr && t>0){ n=Math.max(1,Math.ceil(q/t-0.05)); p=pr.p*n*t; }   /* moins de 5 % au-dessus d'un paquet : on reste au paquet inférieur */
+    else if(pr && q>0){ p=pr.p*q; approx=true; }
+    achat.push({i,q,n,t,p,mag:pr?pr.mag:null,bio:!!(pr&&pr.bio),approx,bientot:P[id]==='bientot'});
+  }
+  return {achat,placard};
 }
+const listeCourses = () => calcAchats().achat;
+function fmtN(n){ return (Math.round(n*100)/100).toLocaleString('fr-FR'); }
+function fmtAchat(x){
+  const u=x.i.u;
+  if(x.n){ const s = u==='pc' ? (x.t===1 ? qte(x.n,'pc') : x.n+' paquet'+(x.n>1?'s':'')+' de '+fmtN(x.t)) : x.n+' × '+qte(x.t,u);
+    return s + (x.q>0 && x.q < x.n*x.t-0.001 && !(u==='pc'&&x.t===1) ? ' <span class="petit" style="font-weight:400">(besoin '+qte(x.q,u)+')</span>' : ''); }
+  return x.q>0 ? qte(x.q,u) : 'à racheter';
+}
+const pxAchat = x => (x.approx?'~':'')+eur(x.p);
 function partBio(){ const l=listeCourses(), t=l.reduce((s,x)=>s+x.p,0); return t ? Math.round(l.filter(x=>x.bio).reduce((s,x)=>s+x.p,0)/t*100) : 0;
 }
 
@@ -452,28 +500,29 @@ function imprimer(){
   const fl=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}), fc=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
   const cel = k => { if(!S.reg.slots[k]) return '<td style="color:#aaa">—</td>';
     const r=recId(S.semaine[k]), d=S.reg.dess[k]?recId(S.semaine[k+'-d']):null;
-    return `<td>${r?esc(r.nom):'—'}${d?`<div class="ds">🍮 ${esc(d.nom)}</div>`:''}</td>`; };
+    return `<td>${r?esc(r.nom):'—'}${d?`<div class="dz">🍮 Dessert : ${esc(d.nom)}</div>`:''}</td>`; };
   let h=`<h1>🥗 Menu de la semaine</h1><div class="sous">Du lundi ${fl(dt(0))} au dimanche ${fl(dt(6))} · ${S.reg.pers} personnes</div>
    <table><tr><th></th><th>Midi</th><th>Dîner</th></tr>`;
   JOURS.forEach(([j,n],i)=>{ h+=`<tr><td class="j">${n}<div class="ds" style="font-weight:400">${fc(dt(i))}</div></td>${cel(j+'-midi')}${cel(j+'-diner')}</tr>`; });
-  h+=`</table><div class="pied"><span>Total estimé : <b>${eur(totalSemaine())}</b> (budget ${eur(S.reg.budget)})</span><span>M3DS Menus v${VERSION}</span></div>`;
+  h+=`</table><div class="pied"><span>Total à payer : <b>${eur(totalSemaine())}</b> (budget ${eur(S.reg.budget)})</span><span>M3DS Menus v${VERSION}</span></div>`;
   if(S.reg.impCourses){
-    const l=listeCourses(), g={};
+    const ca=calcAchats(), l=ca.achat, g={};
     l.forEach(x=>{ const k=x.mag||'?'; (g[k]=g[k]||[]).push(x); });
-    h+=`<div class="p2"><h1>🛒 Liste de courses</h1><div class="sous">Semaine du ${fl(dt(0))} · total estimé ${eur(l.reduce((t,x)=>t+x.p,0))}</div><div class="cols">`;
+    h+=`<div class="p2"><h1>🛒 Liste de courses</h1><div class="sous">Semaine du ${fl(dt(0))} · total à payer ${eur(l.reduce((t,x)=>t+x.p,0))} (paquets entiers)</div><div class="cols">`;
     ['lidl','leclerc','?'].forEach(m=>{ if(!g[m]) return;
       h+=`<h2>${m==='?'?'Sans prix':MAGS[m]} · ${eur(g[m].reduce((t,x)=>t+x.p,0))}</h2>`;
       Object.keys(RAYONS).forEach(ray=>{ const it=g[m].filter(x=>x.i.ray===ray).sort((a,b)=>a.i.nom.localeCompare(b.i.nom)); if(!it.length) return;
-        h+=`<h3>${RAYONS[ray]}</h3>`+it.map(x=>`<div class="a"><span>☐</span><span class="n">${x.bio?'🌿 ':''}${esc(x.i.nom)} — <b>${qte(x.q,x.i.u)}</b>${x.i.verif?' ⚠️':''}</span><span class="px">${eur(x.p)}</span></div>`).join(''); });
+        h+=`<h3>${RAYONS[ray]}</h3>`+it.map(x=>`<div class="a"><span>☐</span><span class="n">${x.bientot?'🟠 ':''}${x.bio?'🌿 ':''}${esc(x.i.nom)} — <b>${fmtAchat(x)}</b>${x.i.verif?' ⚠️':''}</span><span class="px">${pxAchat(x)}</span></div>`).join(''); });
     });
-    h+=`</div>${l.some(x=>x.i.verif)?'<div class="sous" style="margin-top:8px">⚠️ = vérifier l\'étiquette (gluten / porc selon la marque).</div>':''}</div>`;
+    h+=`</div>${ca.placard.length?`<div class="sous" style="margin-top:8px">🏠 Déjà au placard : ${ca.placard.map(x=>esc(x.i.nom)).sort().join(', ')}.</div>`:''}`;
+    h+=`<div class="sous" style="margin-top:4px">${l.some(x=>x.bientot)?'🟠 = bientôt fini, à racheter. ':''}${l.some(x=>x.approx)?'~ = prix au prorata (taille du paquet inconnue). ':''}${l.some(x=>x.i.verif)?'⚠️ = vérifier l\'étiquette (gluten / porc selon la marque).':''}</div></div>`;
   }
   $('impr').innerHTML=h;
   setTimeout(()=>window.print(),50);
 }
 
 /* ---------- Affichage ---------- */
-let onglet='semaine', edition=null, filtrePrix='';
+let onglet='semaine', edition=null, filtrePrix='', filtrePlac='';
 function rendre(){
   document.getElementById('ver').textContent='v'+VERSION;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===onglet));
@@ -485,16 +534,17 @@ function rendre(){
 function vSemaine(){
   if(!Object.keys(S.semaine).length) nettoyerSemaine();
   const tot=totalSemaine(), b=S.reg.budget, trop=tot>b, nb=nbRepas(), nd=slotsActifs().length-nb;
-  let h = `<div class="seg">${[[false,'Non bio'],[true,'🌿 Bio']].map(([v,t])=>`<button data-bio="${v}" class="${S.reg.bio===v?'on':''}">${t}</button>`).join('')}</div><div class="carte"><div class="ligne esp"><div><div class="petit">Total estimé de la semaine</div><div class="total" style="color:${trop?'var(--rouge)':'var(--vert)'}">${eur(tot)}</div></div>
+  let h = `<div class="seg">${[[false,'Non bio'],[true,'🌿 Bio']].map(([v,t])=>`<button data-bio="${v}" class="${S.reg.bio===v?'on':''}">${t}</button>`).join('')}</div><div class="carte"><div class="ligne esp"><div><div class="petit">Total à payer (paquets entiers)</div><div class="total" style="color:${trop?'var(--rouge)':'var(--vert)'}">${eur(tot)}</div></div>
    <div><div class="petit">Budget</div><input type="number" id="budget" min="0" step="1" value="${b}"> €</div></div>
    <div class="barre ${trop?'trop':''}"><div style="width:${Math.min(100,b?tot/b*100:0)}%"></div></div>
    <div class="petit">${nb} repas + ${nd} desserts · ${S.reg.pers} pers. · ${nb?eur(tot/nb/S.reg.pers):'-'} par personne et par repas · ${({moins:'magasin le moins cher par article',lidl:'tout chez Lidl',leclerc:'tout chez Leclerc'})[S.reg.mag]}${S.reg.bio?' · <b style="color:var(--vert)">🌿 '+partBio()+' % bio</b>':''}</div>
+   <div class="petit" style="margin-top:4px">🍽️ Valeur consommée cette semaine : ${eur(totalConso())} (prix des plats au prorata, placard compris)</div>
    <div class="petit" style="margin-top:4px">💪 Protéines : objectif ${S.reg.objProt} g, plafond ${S.reg.plafProt} g par personne et par repas (dessert compris)${S.reg.protPlus?' · <b style="color:var(--vert)">mode Protéines+</b>'+(S.reg.depass?' (+'+S.reg.depass+' % de budget)':''):''}${(()=>{ const m=slotsActifs().filter(k=>!k.endsWith('-d')&&S.semaine[k]); const bas=m.filter(k=>classeProt(protSlot(k))==='bas').length, haut=m.filter(k=>classeProt(protSlot(k))==='haut').length; return (bas?' · '+bas+' sous l\'objectif':'')+(haut?' · '+haut+' au-dessus du plafond':''); })()}</div>
    <div class="ligne" style="margin-top:10px"><button class="btn" id="gen">🎲 Nouvelle semaine</button><button class="btn sec" id="fit">💶 Ajuster au budget</button></div>
    <div class="ligne" style="margin-top:8px"><button class="btn sec" id="btnPrint">🖨️ Imprimer</button><label class="petit" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="impc" ${S.reg.impCourses?'checked':''}> + liste de courses</label></div></div>`;
   const margeOk = trop && S.reg.protPlus && S.reg.depass>0 && tot<=limiteProt()+0.001;
   if(margeOk) h += `<div class="alerte">💪 Dépassement de ${eur(tot-b)} autorisé par le mode Protéines+ (+${S.reg.depass} % maximum).</div>`;
-  else if(trop) h += `<div class="alerte">⚠️ Le total dépasse le budget de ${eur(tot-b)}. Appuie sur « Ajuster au budget ». Minimum possible avec vos recettes : ${eur(minimumPossible())}.</div>`;
+  else if(trop) h += `<div class="alerte">⚠️ Le total dépasse le budget de ${eur(tot-b)}. Appuie sur « Ajuster au budget ». Minimum estimé avec vos recettes (au prorata) : ${eur(minimumPossible())}.</div>`;
   JOURS.forEach(([j,nomJ])=>{
     const ks=REPAS.filter(([m])=>S.reg.slots[j+'-'+m]); if(!ks.length) return;
     const pj=ks.reduce((t,[m])=>t+protSlot(j+'-'+m),0);
@@ -510,15 +560,17 @@ function vSemaine(){
 }
 function vCourses(){
   if(!Object.keys(S.semaine).length) nettoyerSemaine();
-  const l=listeCourses();
-  let h = `<div class="seg">${[['moins','Le moins cher'],['lidl','Tout Lidl'],['leclerc','Tout Leclerc']].map(([v,t])=>`<button data-mag="${v}" class="${S.reg.mag===v?'on':''}">${t}</button>`).join('')}</div><div class="seg">${[[false,'Non bio'],[true,'🌿 Bio']].map(([v,t])=>`<button data-bio="${v}" class="${S.reg.bio===v?'on':''}">${t}</button>`).join('')}</div>`;
+  const vc = `<div class="seg">${[['achat','🛒 À acheter'],['placard','🏠 Placard']].map(([v,t])=>`<button data-vcourses="${v}" class="${S.reg.vueCourses===v?'on':''}">${t}</button>`).join('')}</div>`;
+  if(S.reg.vueCourses==='placard') return vc+vPlacard();
+  const ca=calcAchats(), l=ca.achat;
+  let h = vc+`<div class="seg">${[['moins','Le moins cher'],['lidl','Tout Lidl'],['leclerc','Tout Leclerc']].map(([v,t])=>`<button data-mag="${v}" class="${S.reg.mag===v?'on':''}">${t}</button>`).join('')}</div><div class="seg">${[[false,'Non bio'],[true,'🌿 Bio']].map(([v,t])=>`<button data-bio="${v}" class="${S.reg.bio===v?'on':''}">${t}</button>`).join('')}</div>`;
   const groupes = {};
   l.forEach(x=>{ const g=x.mag||'?'; (groupes[g]=groupes[g]||[]).push(x); });
   const totG = Object.values(groupes).flat().reduce((t,x)=>t+x.p,0);
-  h += `<div class="carte"><div class="ligne esp"><b>Total estimé</b><b>${eur(totG)}</b></div>${S.reg.bio?`<div class="petit" style="color:var(--vert)">🌿 ${partBio()} % bio (en valeur) · bio quand il existe dans le magasin, sinon classique</div>`:''}`;
+  h += `<div class="carte"><div class="ligne esp"><b>Total à payer</b><b>${eur(totG)}</b></div>${S.reg.bio?`<div class="petit" style="color:var(--vert)">🌿 ${partBio()} % bio (en valeur) · bio quand il existe dans le magasin, sinon classique</div>`:''}`;
   ['lidl','leclerc','?'].forEach(g=>{ if(groupes[g]) h+=`<div class="ligne esp petit"><span>${g==='?'?'Sans prix':MAGS[g]}</span><span>${eur(groupes[g].reduce((t,x)=>t+x.p,0))}</span></div>`; });
-  h += `<div class="petit" style="margin-top:6px">Coût au prorata des quantités : le prix réel varie selon les conditionnements.</div>
-   <div class="ligne" style="margin-top:8px"><button class="btn sec pt" id="decoche">Tout décocher</button></div></div>`;
+  h += `<div class="petit" style="margin-top:6px">En paquets entiers, hors placard. ~ = prix au prorata (taille du paquet inconnue : à saisir dans l'onglet Prix). Valeur consommée cette semaine : ${eur(totalConso())}.</div>
+   <div class="ligne" style="margin-top:8px"><button class="btn sec pt" id="decoche">Tout décocher</button><button class="btn pt" id="ranger">📦 Tout ranger</button></div></div>`;
   ['lidl','leclerc','?'].forEach(g=>{
     if(!groupes[g]) return;
     h += `<div class="carte"><h2>🛒 ${g==='?'?'Articles sans prix':MAGS[g]}</h2>`;
@@ -526,12 +578,37 @@ function vCourses(){
       const items = groupes[g].filter(x=>x.i.ray===ray).sort((a,b)=>a.i.nom.localeCompare(b.i.nom)); if(!items.length) return;
       h += `<h3>${RAYONS[ray]}</h3>`;
       items.forEach(x=>{ const c=!!S.coche[x.i.id];
-        h += `<label class="art ${c?'fait':''}"><input type="checkbox" data-coche="${x.i.id}" ${c?'checked':''}><span class="anom">${x.bio?'🌿 ':''}${esc(x.i.nom)} — <b>${qte(x.q,x.i.u)}</b>${x.i.verif?' <span title="Vérifier l\'étiquette (gluten / porc)">⚠️</span>':''}</span><span class="petit">${eur(x.p)}</span></label>`; });
+        h += `<label class="art ${c?'fait':''}"><input type="checkbox" data-coche="${x.i.id}" ${c?'checked':''}><span class="anom">${x.bientot?'<span title="Bientôt fini">🟠</span> ':''}${x.bio?'🌿 ':''}${esc(x.i.nom)} — <b>${fmtAchat(x)}</b>${x.i.verif?' <span title="Vérifier l\'étiquette (gluten / porc)">⚠️</span>':''}</span><span class="petit">${pxAchat(x)}</span></label>`; });
     });
     h += `</div>`;
   });
+  if(ca.placard.length){
+    h += `<div class="carte"><details class="plac"><summary>🏠 Déjà au placard (${ca.placard.length}) — non compté</summary>`;
+    ca.placard.sort((a,b)=>a.i.nom.localeCompare(b.i.nom)).forEach(x=>{
+      h += `<div class="art"><span class="anom">✅ ${esc(x.i.nom)} <span class="petit">· besoin ${qte(x.q,x.i.u)}</span></span><button class="btn sec pt" data-racheter="${x.i.id}">➕ Racheter</button></div>`; });
+    h += `</details></div>`;
+  }
   if(l.some(x=>x.i.verif)) h += `<div class="alerte">⚠️ = vérifier l'étiquette : la présence de gluten (ou de porc) dépend de la marque.</div>`;
   return h;
+}
+function vPlacard(){
+  const sem=new Set(); slotsActifs().forEach(s=>{ const r=recId(S.semaine[s]); if(r) Object.keys(r.ings).forEach(id=>sem.add(id)); });
+  const P=S.placard, f=filtrePlac.toLowerCase();
+  const liste=Object.values(S.ing).filter(i=>(!S.reg.placSem||sem.has(i.id)) && (!f||i.nom.toLowerCase().includes(f)));
+  const nOk=Object.values(P).filter(v=>v==='ok').length, nB=Object.values(P).filter(v=>v==='bientot').length;
+  let h=`<div class="carte"><h2>🏠 Mon placard</h2>
+   <div class="petit">✅ J'en ai : pas acheté, pas compté · 🟠 Bientôt fini : ajouté aux courses et compté · ⬜ Je n'en ai pas : acheté si une recette en a besoin.</div>
+   <div class="petit" style="margin-top:4px"><b>${nOk}</b> ✅ · <b>${nB}</b> 🟠</div>
+   <input id="fplac" placeholder="🔍 Rechercher un ingrédient" value="${esc(filtrePlac)}" style="width:100%;margin-top:8px">
+   <label class="petit" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="placsem" ${S.reg.placSem?'checked':''}> Seulement les ingrédients de la semaine</label></div><div class="carte">`;
+  let vide=true;
+  Object.keys(RAYONS).forEach(ray=>{
+    const it=liste.filter(i=>i.ray===ray).sort((a,b)=>a.nom.localeCompare(b.nom)); if(!it.length) return; vide=false;
+    h+=`<h3>${RAYONS[ray]}</h3>`;
+    it.forEach(i=>{ const st=P[i.id]||'non';
+      h+=`<div class="art"><span class="anom">${esc(i.nom)}${sem.has(i.id)?' <span class="petit">· cette semaine</span>':''}</span><span class="tri">${[['ok','✅',"J'en ai"],['bientot','🟠','Bientôt fini'],['non','⬜',"Je n'en ai pas"]].map(([v,e,t])=>`<button data-plac="${i.id}|${v}" class="${st===v?'on':''}" title="${t}">${e}</button>`).join('')}</span></div>`; });
+  });
+  return h+(vide?'<div class="petit">Aucun ingrédient.</div>':'')+'</div>';
 }
 function vRecettes(){
   let h='';
@@ -564,13 +641,15 @@ function vRecettes(){
 function vPrix(){
   const liste = Object.values(S.ing).filter(i=>!filtrePrix||i.nom.toLowerCase().includes(filtrePrix.toLowerCase())).sort((a,b)=>a.ray.localeCompare(b.ray)||a.nom.localeCompare(b.nom));
   const vieux = d => d && (Date.now()-new Date(d).getTime())>90*864e5;
-  let h = `<div class="alerte">Les prix de départ sont des <b>estimations</b>. Les prix <b>Leclerc</b> ont été relevés sur le drive de Saint-Grégoire le 17/12/2026 (produit le moins cher). Corrige les prix Lidl avec tes tickets Lidl Plus. 🌿 = prix bio (vide = pas de bio). Un champ vide = article introuvable dans ce magasin.<br>⚠️ coché = étiquette à vérifier en magasin (gluten / porc selon la marque).<br>💪 Prot. = grammes de protéines par kg, par L ou par pièce (valeurs Ciqual arrondies).</div>
+  const pq = (i,m) => { const t=i[champCond(m)]; return t>0 && i[m]!=null ? Math.round(i[m]*t*100)/100 : ''; };
+  const cellPk = (i,m) => `<div class="pk" title="Taille du paquet (en ${UNITES[i.u]}) puis prix du paquet"><input type="number" step="0.01" min="0" data-cond="${i.id}|${m}" value="${i[champCond(m)]??''}" placeholder="📦 ${i.u==='pc'?'nb':UNITES[i.u]}" title="Taille du paquet"><input type="number" step="0.01" min="0" data-pq="${i.id}|${m}" value="${pq(i,m)}" placeholder="📦 €" title="Prix du paquet"></div>`;
+  let h = `<div class="alerte">📦 <b>Paquet</b> : saisis la taille du paquet (en kg, L ou nombre de pièces) puis son prix : l'appli calcule le prix au kilo. Les tailles Leclerc sont reprises du relevé.<br>Les prix de départ sont des <b>estimations</b>. Les prix <b>Leclerc</b> ont été relevés sur le drive de Saint-Grégoire le 17/12/2026 (produit le moins cher). Corrige les prix Lidl avec tes tickets Lidl Plus. 🌿 = prix bio (vide = pas de bio). Un champ vide = article introuvable dans ce magasin.<br>⚠️ coché = étiquette à vérifier en magasin (gluten / porc selon la marque).<br>💪 Prot. = grammes de protéines par kg, par L ou par pièce (valeurs Ciqual arrondies).</div>
    <div class="carte"><input id="fprix" placeholder="🔍 Rechercher un ingrédient" value="${esc(filtrePrix)}" style="width:100%"></div>
-   <div class="carte"><table><tr><th>Ingrédient</th><th>Lidl</th><th>Leclerc</th><th>💪 Prot.</th><th></th></tr>`;
+   <div class="carte"><table><tr><th>Ingrédient</th><th>Lidl<div class="petit" style="font-weight:400">€/u · 🌿 · 📦</div></th><th>Leclerc<div class="petit" style="font-weight:400">€/u · 🌿 · 📦</div></th><th>💪 Prot.</th><th></th></tr>`;
   liste.forEach(i=>{
     h += `<tr><td>${esc(i.nom)} <span class="petit">/${UNITES[i.u]}</span><div class="petit" style="${vieux(i.date)?'color:var(--orange)':''}">màj ${i.date||'?'} <label class="petit" title="Vérifier l'étiquette" style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><input type="checkbox" data-verif="${i.id}" ${i.verif?'checked':''} style="margin:0">⚠️</label></div></td>
-     <td><input type="number" step="0.01" min="0" data-px="${i.id}|lidl" value="${i.lidl??''}"><br><input type="number" step="0.01" min="0" data-px="${i.id}|lidlBio" value="${i.lidlBio??''}" placeholder="🌿 bio" title="Prix bio Lidl" style="margin-top:3px;border-color:#b9dcc4"></td>
-     <td><input type="number" step="0.01" min="0" data-px="${i.id}|leclerc" value="${i.leclerc??''}"><br><input type="number" step="0.01" min="0" data-px="${i.id}|leclercBio" value="${i.leclercBio??''}" placeholder="🌿 bio" title="Prix bio Leclerc" style="margin-top:3px;border-color:#b9dcc4"></td>
+     <td><input type="number" step="0.01" min="0" data-px="${i.id}|lidl" value="${i.lidl??''}"><br><input type="number" step="0.01" min="0" data-px="${i.id}|lidlBio" value="${i.lidlBio??''}" placeholder="🌿 bio" title="Prix bio Lidl" style="margin-top:3px;border-color:#b9dcc4">${cellPk(i,'lidl')}</td>
+     <td><input type="number" step="0.01" min="0" data-px="${i.id}|leclerc" value="${i.leclerc??''}"><br><input type="number" step="0.01" min="0" data-px="${i.id}|leclercBio" value="${i.leclercBio??''}" placeholder="🌿 bio" title="Prix bio Leclerc" style="margin-top:3px;border-color:#b9dcc4">${cellPk(i,'leclerc')}</td>
      <td><input type="number" step="0.1" min="0" data-pr="${i.id}" value="${i.prot??''}"></td>
      <td><button class="btn dang pt" data-idel="${i.id}">🗑️</button></td></tr>`;
   });
@@ -623,6 +702,18 @@ function lier(){
   if($('sbio')) $('sbio').onchange = e=>{ S.reg.bio=e.target.checked; sauver(); };
   on('[data-coche]','change',e=>{ S.coche[e.target.dataset.coche]=e.target.checked; sauver(); e.target.closest('.art').classList.toggle('fait',e.target.checked); });
   if($('decoche')) $('decoche').onclick = ()=>{ S.coche={}; sauver(); rendre(); };
+  // v1.0.6 : placard
+  on('[data-vcourses]','click',e=>{ S.reg.vueCourses=e.currentTarget.dataset.vcourses; sauver(); rendre(); scrollTo(0,0); });
+  on('[data-plac]','click',e=>{ const [id,v]=e.currentTarget.dataset.plac.split('|'); if(v==='non') delete S.placard[id]; else S.placard[id]=v; sauver(); rendre(); });
+  on('[data-racheter]','click',e=>{ delete S.placard[e.currentTarget.dataset.racheter]; sauver(); rendre(); });
+  if($('placsem')) $('placsem').onchange = e=>{ S.reg.placSem=e.target.checked; sauver(); rendre(); };
+  if($('fplac')) $('fplac').oninput = e=>{ filtrePlac=e.target.value; const pos=e.target.selectionStart; rendre(); const f=$('fplac'); f.focus(); f.setSelectionRange(pos,pos); };
+  if($('ranger')) $('ranger').onclick = ()=>{
+    const ach=listeCourses().filter(x=>S.coche[x.i.id]);
+    if(!ach.length){ alert("Coche d'abord les articles achetés, puis appuie sur « Tout ranger »."); return; }
+    const rg=ach.filter(x=>x.bientot || RANGEABLES.includes(x.i.ray));
+    if(!confirm('Ranger les courses ?\n\n• '+rg.length+' article(s) d\'épicerie, conserves, sans gluten et surgelés passent en « ✅ J\'en ai ».\n• Le frais (fruits, légumes, viande, poisson, crèmerie) n\'est pas mis au placard.\n• Toutes les cases sont décochées.')) return;
+    rg.forEach(x=>S.placard[x.i.id]='ok'); S.coche={}; sauver(); rendre(); };
   // recettes
   on('[data-vrec]','click',e=>{ S.reg.vueRec=e.currentTarget.dataset.vrec; edition=null; sauver(); rendre(); });
   if($('rnew')) $('rnew').onclick = ()=>{ edition='new'; rendre(); scrollTo(0,0); };
@@ -643,7 +734,17 @@ function lier(){
   if($('fprix')) $('fprix').oninput = e=>{ filtrePrix=e.target.value; const pos=e.target.selectionStart; rendre(); const f=$('fprix'); f.focus(); f.setSelectionRange(pos,pos); };
   on('[data-verif]','change',e=>{ S.ing[e.target.dataset.verif].verif=e.target.checked; sauver(); });
   on('[data-pr]','change',e=>{ S.ing[e.target.dataset.pr].prot=num(e.target.value); sauver(); });
-  on('[data-px]','change',e=>{ const [id,m]=e.target.dataset.px.split('|'); S.ing[id][m]=num(e.target.value); S.ing[id].date=today(); sauver(); });
+  on('[data-px]','change',e=>{ const [id,m]=e.target.dataset.px.split('|'); S.ing[id][m]=num(e.target.value); S.ing[id].date=today(); sauver(); majPq(id,m); });
+  // v1.0.6 : paquets (mise à jour sur place, sans recharger l'écran pour garder la saisie)
+  const majPq = (id,m) => { if(m!=='lidl' && m!=='leclerc') return; const i=S.ing[id], t=i[champCond(m)], f=document.querySelector(`[data-pq="${id}|${m}"]`);
+    if(f) f.value = t>0 && i[m]!=null ? Math.round(i[m]*t*100)/100 : ''; };
+  on('[data-cond]','change',e=>{ const [id,m]=e.target.dataset.cond.split('|'), v=num(e.target.value);
+    S.ing[id][champCond(m)] = v>0 ? v : null; sauver(); majPq(id,m); });
+  on('[data-pq]','change',e=>{ const [id,m]=e.target.dataset.pq.split('|'), i=S.ing[id], t=i[champCond(m)], v=num(e.target.value);
+    if(!(t>0)){ alert("Indique d'abord la taille du paquet (📦)."); e.target.value=''; return; }
+    if(v==null) return;
+    i[m]=Math.round(v/t*10000)/10000; i.date=today(); sauver();
+    const u=document.querySelector(`[data-px="${id}|${m}"]`); if(u) u.value=i[m]; });
   on('[data-idel]','click',e=>{ const id=e.currentTarget.dataset.idel, i=S.ing[id];
     const util=S.rec.filter(r=>r.ings[id]).map(r=>r.nom);
     if(util.length){ alert('Impossible : « '+i.nom+' » est utilisé dans :\n- '+util.join('\n- ')); return; }
@@ -651,7 +752,7 @@ function lier(){
   if($('nadd')) $('nadd').onclick = ()=>{
     const nom=$('nnom').value.trim(); if(!nom){ alert("Donne un nom à l'ingrédient."); return; }
     const id='i'+Date.now();
-    S.ing[id]={id,nom,ray:$('nray').value,u:$('nu').value,lidl:num($('nl').value),leclerc:num($('ne').value),verif:$('nv').checked,gluten:$('ng').checked,porc:$('np').checked,prot:num($('nprot').value),date:today()};
+    S.ing[id]={id,nom,ray:$('nray').value,u:$('nu').value,lidl:num($('nl').value),leclerc:num($('ne').value),verif:$('nv').checked,gluten:$('ng').checked,porc:$('np').checked,prot:num($('nprot').value),lidlBio:null,leclercBio:null,condLidl:null,condLeclerc:null,date:today()};
     sauver(); rendre();
   };
   // réglages

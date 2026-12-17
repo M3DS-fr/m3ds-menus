@@ -13,7 +13,9 @@ Planificateur de repas de la semaine selon un budget courses, pensé pour la fam
 - 💪 **Protéines** (valeurs Ciqual) par repas et par jour, avec objectif et plafond par personne réglables ; mode **Protéines+** (budget prioritaire, dépassement réglable) et bouton 💪 sur chaque repas.
 - Icône pour l'écran d'accueil.
 - Onglet Recettes avec sélecteur **Plats / Desserts** ; case ⚠️ « vérifier l'étiquette » modifiable par ingrédient.
-- 🖨️ Menu de la semaine imprimable (A4), avec la liste de courses en page 2 en option.
+- 🖨️ Menu de la semaine imprimable (A4), desserts bien visibles, avec la liste de courses en page 2 en option.
+- 📦 **Paquets** : taille et prix du paquet par magasin (prix au kilo calculé) ; liste de courses en paquets entiers et budget sur ce que l'on paie vraiment.
+- 🏠 **Placard** : ✅ J'en ai / 🟠 Bientôt fini / ⬜ Je n'en ai pas, bloc « Déjà au placard » et bouton « 📦 Tout ranger » après les courses (épicerie, conserves, sans gluten, surgelés).
 
 ## À savoir
 - Les prix de départ sont des **estimations** : à corriger avec vos tickets.

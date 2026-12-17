@@ -66,6 +66,29 @@ td input[type=number]{width:62px}
 .pp.bas{background:#fff4e5;color:#8a4b08}
 .pp.haut{background:#fdecea;color:var(--rouge)}
 .pp.gr{background:#f0f1ee;color:var(--gris)}
+#impr{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;padding:0;color:#000}
+ header,main,nav{display:none!important}
+ #impr{display:block;font-size:10.5pt}
+ #impr h1{font-size:18pt;margin:0 0 2px;color:#2e7d4f}
+ #impr .sous{font-size:9.5pt;color:#444;margin-bottom:8px}
+ #impr table{width:100%;border-collapse:collapse;font-size:12.5pt}
+ #impr th,#impr td{border:1px solid #bbb;padding:11px 9px;vertical-align:top;text-align:left}
+ #impr th{background:#e6f2ea;color:#2e7d4f}
+ #impr td.j{font-weight:700;width:17%;white-space:nowrap}
+ #impr .ds{font-size:10pt;color:#555;margin-top:4px}
+ #impr .pied{margin-top:8px;font-size:9.5pt;color:#444;display:flex;justify-content:space-between}
+ #impr .p2{break-before:page;page-break-before:always}
+ #impr .cols{columns:2;column-gap:10mm;font-size:9.5pt}
+ #impr h2{font-size:12pt;margin:10px 0 4px;color:#2e7d4f}
+ #impr h3{font-size:10pt;margin:8px 0 2px;color:#333;break-after:avoid}
+ #impr .a{display:flex;gap:6px;padding:1.5px 0;break-inside:avoid}
+ #impr .a .n{flex:1}
+ #impr .a .px{color:#666}
+ #impr tr{break-inside:avoid}
+}
 footer{text-align:center;font-size:.75rem;color:var(--gris);margin:18px 0 6px}
 footer a{color:var(--vert)}
 </style>
@@ -73,6 +96,7 @@ footer a{color:var(--vert)}
 <body>
 <header><h1>🥗 M3DS Menus</h1><span class="ver" id="ver"></span></header>
 <main id="app"></main>
+<div id="impr"></div>
 <nav>
   <button data-t="semaine"><span>📅</span>Semaine</button>
   <button data-t="courses"><span>🛒</span>Courses</button>
@@ -81,7 +105,7 @@ footer a{color:var(--vert)}
   <button data-t="reglages"><span>⚙️</span>Réglages</button>
 </nav>
 <script>
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const CLE = 'm3dsMenus';
 const JOURS = [['lun','Lundi'],['mar','Mardi'],['mer','Mercredi'],['jeu','Jeudi'],['ven','Vendredi'],['sam','Samedi'],['dim','Dimanche']];
 const REPAS = [['midi','Midi'],['diner','Dîner']];
@@ -222,7 +246,7 @@ function defauts(){
   JOURS.forEach(([j])=>{slots[j+'-diner']=true; slots[j+'-midi']=(j==='sam'||j==='dim'); dess[j+'-diner']=true; dess[j+'-midi']=true;});
   return {
     v:VERSION,
-    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats'},
+    reg:{budget:80,pers:4,mag:'moins',exclGluten:true,exclPorc:true,slots,dess,objProt:25,plafProt:35,protPlus:false,depass:0,vueRec:'plats',impCourses:true},
     ing,
     rec:recDefaut().concat(desDefaut()),
     semaine:{}, coche:{}, recSupp:[], ingSupp:[]
@@ -397,6 +421,34 @@ function listeCourses(){
   return Object.keys(tot).map(id=>{ const i=S.ing[id]; if(!i) return null; const p=prixIng(i); return {i,q:tot[id],p:p?p.p*tot[id]:0,mag:p?p.mag:null}; }).filter(Boolean);
 }
 
+/* ---------- Impression ---------- */
+function lundiAVenir(){ const d=new Date(); d.setHours(12,0,0,0); const j=(d.getDay()+6)%7; if(j) d.setDate(d.getDate()+7-j); return d; }
+function imprimer(){
+  if(!Object.keys(S.semaine).length) nettoyerSemaine();
+  const l0=lundiAVenir(), dt=n=>{ const d=new Date(l0); d.setDate(d.getDate()+n); return d; };
+  const fl=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}), fc=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  const cel = k => { if(!S.reg.slots[k]) return '<td style="color:#aaa">—</td>';
+    const r=recId(S.semaine[k]), d=S.reg.dess[k]?recId(S.semaine[k+'-d']):null;
+    return `<td>${r?esc(r.nom):'—'}${d?`<div class="ds">🍮 ${esc(d.nom)}</div>`:''}</td>`; };
+  let h=`<h1>🥗 Menu de la semaine</h1><div class="sous">Du lundi ${fl(dt(0))} au dimanche ${fl(dt(6))} · ${S.reg.pers} personnes</div>
+   <table><tr><th></th><th>Midi</th><th>Dîner</th></tr>`;
+  JOURS.forEach(([j,n],i)=>{ h+=`<tr><td class="j">${n}<div class="ds" style="font-weight:400">${fc(dt(i))}</div></td>${cel(j+'-midi')}${cel(j+'-diner')}</tr>`; });
+  h+=`</table><div class="pied"><span>Total estimé : <b>${eur(totalSemaine())}</b> (budget ${eur(S.reg.budget)})</span><span>M3DS Menus v${VERSION}</span></div>`;
+  if(S.reg.impCourses){
+    const l=listeCourses(), g={};
+    l.forEach(x=>{ const k=x.mag||'?'; (g[k]=g[k]||[]).push(x); });
+    h+=`<div class="p2"><h1>🛒 Liste de courses</h1><div class="sous">Semaine du ${fl(dt(0))} · total estimé ${eur(l.reduce((t,x)=>t+x.p,0))}</div><div class="cols">`;
+    ['lidl','leclerc','?'].forEach(m=>{ if(!g[m]) return;
+      h+=`<h2>${m==='?'?'Sans prix':MAGS[m]} · ${eur(g[m].reduce((t,x)=>t+x.p,0))}</h2>`;
+      Object.keys(RAYONS).forEach(ray=>{ const it=g[m].filter(x=>x.i.ray===ray).sort((a,b)=>a.i.nom.localeCompare(b.i.nom)); if(!it.length) return;
+        h+=`<h3>${RAYONS[ray]}</h3>`+it.map(x=>`<div class="a"><span>☐</span><span class="n">${esc(x.i.nom)} — <b>${qte(x.q,x.i.u)}</b>${x.i.verif?' ⚠️':''}</span><span class="px">${eur(x.p)}</span></div>`).join(''); });
+    });
+    h+=`</div>${l.some(x=>x.i.verif)?'<div class="sous" style="margin-top:8px">⚠️ = vérifier l\'étiquette (gluten / porc selon la marque).</div>':''}</div>`;
+  }
+  $('impr').innerHTML=h;
+  setTimeout(()=>window.print(),50);
+}
+
 /* ---------- Affichage ---------- */
 let onglet='semaine', edition=null, filtrePrix='';
 function rendre(){
@@ -415,7 +467,8 @@ function vSemaine(){
    <div class="barre ${trop?'trop':''}"><div style="width:${Math.min(100,b?tot/b*100:0)}%"></div></div>
    <div class="petit">${nb} repas + ${nd} desserts · ${S.reg.pers} pers. · ${nb?eur(tot/nb/S.reg.pers):'-'} par personne et par repas · ${({moins:'magasin le moins cher par article',lidl:'tout chez Lidl',leclerc:'tout chez Leclerc'})[S.reg.mag]}</div>
    <div class="petit" style="margin-top:4px">💪 Protéines : objectif ${S.reg.objProt} g, plafond ${S.reg.plafProt} g par personne et par repas (dessert compris)${S.reg.protPlus?' · <b style="color:var(--vert)">mode Protéines+</b>'+(S.reg.depass?' (+'+S.reg.depass+' % de budget)':''):''}${(()=>{ const m=slotsActifs().filter(k=>!k.endsWith('-d')&&S.semaine[k]); const bas=m.filter(k=>classeProt(protSlot(k))==='bas').length, haut=m.filter(k=>classeProt(protSlot(k))==='haut').length; return (bas?' · '+bas+' sous l\'objectif':'')+(haut?' · '+haut+' au-dessus du plafond':''); })()}</div>
-   <div class="ligne" style="margin-top:10px"><button class="btn" id="gen">🎲 Nouvelle semaine</button><button class="btn sec" id="fit">💶 Ajuster au budget</button></div></div>`;
+   <div class="ligne" style="margin-top:10px"><button class="btn" id="gen">🎲 Nouvelle semaine</button><button class="btn sec" id="fit">💶 Ajuster au budget</button></div>
+   <div class="ligne" style="margin-top:8px"><button class="btn sec" id="btnPrint">🖨️ Imprimer</button><label class="petit" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="impc" ${S.reg.impCourses?'checked':''}> + liste de courses</label></div></div>`;
   const margeOk = trop && S.reg.protPlus && S.reg.depass>0 && tot<=limiteProt()+0.001;
   if(margeOk) h += `<div class="alerte">💪 Dépassement de ${eur(tot-b)} autorisé par le mode Protéines+ (+${S.reg.depass} % maximum).</div>`;
   else if(trop) h += `<div class="alerte">⚠️ Le total dépasse le budget de ${eur(tot-b)}. Appuie sur « Ajuster au budget ». Minimum possible avec vos recettes : ${eur(minimumPossible())}.</div>`;
@@ -536,6 +589,8 @@ function majReg(f){ f(); nettoyerSemaine(); sauver(); rendre(); }
 function lier(){
   if($('budget')) $('budget').onchange = e=>{ S.reg.budget=num(e.target.value)||0; sauver(); rendre(); };
   if($('gen')) $('gen').onclick = generer;
+  if($('btnPrint')) $('btnPrint').onclick = imprimer;
+  if($('impc')) $('impc').onchange = e=>{ S.reg.impCourses=e.target.checked; sauver(); };
   if($('fit')) $('fit').onclick = ()=>{ if(!ajusterBudget()) alert("Impossible de rentrer dans le budget avec les recettes actuelles.\nMinimum possible : "+eur(minimumPossible())); else if(S.reg.protPlus) ameliorerProt(S.reg.budget); sauver(); rendre(); };
   on('[data-chg]','click',e=>changer(e.currentTarget.dataset.chg));
   on('[data-plus]','click',e=>plusProt(e.currentTarget.dataset.plus));

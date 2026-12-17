@@ -1,0 +1,22 @@
+# 🥗 M3DS Menus
+
+Planificateur de repas de la semaine selon un budget courses, pensé pour la famille.
+
+**Appli en ligne :** https://m3ds-fr.github.io/m3ds-menus/
+
+## Ce que fait l'appli
+- Propose les repas de la semaine (dîners, midis du week-end) **et les desserts rapides**, dans la limite du budget choisi.
+- Remplace automatiquement les plats trop chers pour rentrer dans le budget ; 🔄 pour changer un repas.
+- Liste de courses classée par magasin (**Lidl / Leclerc**) puis par rayon, avec cases à cocher et totaux.
+- Recettes **sans gluten et sans porc** par défaut, modifiables.
+- Prix par ingrédient pour Lidl et Leclerc, avec la date de mise à jour.
+
+## À savoir
+- Les prix de départ sont des **estimations** : à corriger avec vos tickets.
+- Les données (semaine, prix, recettes) restent **sur chaque téléphone**. Export / import JSON dans les Réglages.
+
+## Installer sur le téléphone
+Ouvrir le lien dans le navigateur, puis « Ajouter à l'écran d'accueil ».
+
+---
+Fait maison par **M3DS** · ☕ [Me soutenir sur Ko-fi](https://ko-fi.com/m3dslab)
